@@ -60,18 +60,18 @@ Az első verzió az alábbi funkciókat tartalmazza:
 
 # Dokumentáció felépítése
 
-| Dokumentum              | Leírás                                               |
-| ----------------------- | ---------------------------------------------------- |
-| [[01-project-overview]] | A projekt céljai, üzleti háttér és terjedelem        |
-| [[02-site-map]]         | Oldalszerkezet, navigáció és felhasználói folyamatok |
-| [[03-design-system]]    | Design rendszer és UI irányelvek                     |
-| [[04-homepage]]         | A landing page részletes felépítése                  |
-| [[05-model-pages]]      | Tetőbox részletező oldalak terve                     |
-| [[06-availability]]     | Elérhetőség ellenőrzési folyamat                     |
-| [[07-contact-flow]]     | Kapcsolatfelvételi és érdeklődési folyamat           |
-| [[08-content]]          | Tartalmi elemek és szövegek listája                  |
-| [[09-seo]]              | SEO és teljesítményterv                              |
-| [[10-future-roadmap]]   | Jövőbeli fejlesztési ötletek                         |
+| Dokumentum | Leírás |
+| ---------- | ------ |
+| [01 – Project overview](./docs/01-project-overview.md) | A projekt céljai, üzleti háttér és terjedelem |
+| [02 – Site map](./docs/02-site-map.md) | Oldalszerkezet, navigáció és felhasználói folyamatok |
+| [03 – Design system](./docs/03-design-system.md) | Design rendszer és UI irányelvek |
+| [04 – Homepage](./docs/04-homepage.md) | A landing page részletes felépítése |
+| [05 – Model pages](./docs/05-model-pages.md) | Tetőbox részletező oldalak terve |
+| [06 – Availability](./docs/06-availability.md) | Elérhetőség ellenőrzési folyamat |
+| [07 – Contact flow](./docs/07-contact-flow.md) | Kapcsolatfelvételi és érdeklődési folyamat |
+| [08 – Content](./docs/08-content.md) | Tartalmi elemek és szövegek listája |
+| [09 – SEO](./docs/09-seo.md) | SEO és teljesítményterv |
+| [10 – Future roadmap](./docs/10-future-roadmap.md) | Jövőbeli fejlesztési ötletek |
 
 ---
 

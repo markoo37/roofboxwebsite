@@ -46,11 +46,11 @@ export function Hero() {
       <div className="hero-shell relative mx-auto flex h-[calc(100svh-9.25rem)] min-h-[560px] max-h-[820px] w-full flex-col overflow-hidden rounded-[1.75rem] sm:min-h-[620px] sm:rounded-[1.85rem] lg:h-[calc(100svh-9.75rem)] lg:min-h-[680px] lg:max-h-[860px] lg:rounded-[2rem]">
         <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
           <Image
-            src="/images/hero-image.png"
-            alt="Prémium tetőbox egy SUV-n hegyi tó mellett"
+            src="/images/hero-roofbox.png"
+            alt="Fekete Thule tetőbox egy SUV-n hegyi táj előtt"
             fill
             priority
-            className="object-cover object-[72%_center] sm:object-[70%_center] lg:object-[68%_center]"
+            className="object-cover object-[center_55%] sm:object-[center_50%] lg:object-center"
             sizes="100vw"
           />
           <div className="hero-overlay absolute inset-0" aria-hidden />

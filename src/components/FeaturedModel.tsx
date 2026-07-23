@@ -14,7 +14,7 @@ export function FeaturedModel() {
   return (
     <section
       id="kiemelt"
-      className="scroll-mt-24 border-y border-brand-border bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      className="scroll-mt-[4.75rem] border-y border-brand-border bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <Reveal>
@@ -25,7 +25,7 @@ export function FeaturedModel() {
             />
             <div className="surface-card relative overflow-hidden rounded-2xl">
               <Image
-                src="/images/thule_base.png"
+                src={featuredProduct.image}
                 alt={featuredProduct.name}
                 width={800}
                 height={600}

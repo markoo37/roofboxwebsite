@@ -13,9 +13,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Tetőbox bérlés Szegeden",
+  title: "KARGO — Tetőbox bérlés Szegeden",
   description:
-    "Thule és Hapro tetőboxok bérlése Szegeden. Személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
+    "KARGO tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
 };
 
 export default function RootLayout({

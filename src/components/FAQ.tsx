@@ -13,7 +13,7 @@ export function FAQ() {
   return (
     <section
       id="gyik"
-      className="scroll-mt-20 bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      className="scroll-mt-[4.75rem] bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-3xl">
         <Reveal>

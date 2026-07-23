@@ -30,7 +30,11 @@ export function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="mt-5 text-base leading-relaxed text-brand-muted sm:text-[1.0625rem]">
+        <p
+          className={`mt-5 max-w-xl text-base leading-relaxed text-brand-muted sm:text-[1.0625rem] ${
+            align === "center" ? "mx-auto" : ""
+          }`}
+        >
           {description}
         </p>
       ) : null}

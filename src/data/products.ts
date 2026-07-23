@@ -3,6 +3,7 @@ export type Product = {
   name: string;
   brand: string;
   tagline: string;
+  image: string;
   capacity: number;
   dimensions: string;
   opening: string;
@@ -28,6 +29,7 @@ export const products: Product[] = [
     name: "Thule Motion XL",
     brand: "Thule",
     tagline: "A legtöbb családi utazáshoz: sílécek, bőröndök, babakocsi.",
+    image: "/images/thule_base.png",
     capacity: 500,
     dimensions: "230 × 94 × 40 cm",
     opening: "Kétoldali",
@@ -51,6 +53,7 @@ export const products: Product[] = [
     name: "Hapro Traxer 8.6",
     brand: "Hapro",
     tagline: "Nagy űrtartalom, strapabíró kivitel, hosszabb nyaralásokhoz.",
+    image: "/images/thule_base.png",
     capacity: 530,
     dimensions: "232 × 94 × 42 cm",
     opening: "Kétoldali",
@@ -72,6 +75,7 @@ export const products: Product[] = [
     name: "Northline Tirol 420",
     brand: "Northline",
     tagline: "Kompakt méret kisebb autókhoz, városi kirándulásokhoz és hétvégéhez.",
+    image: "/images/thule_base.png",
     capacity: 420,
     dimensions: "210 × 90 × 38 cm",
     opening: "Egyoldali",

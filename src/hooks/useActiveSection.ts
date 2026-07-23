@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DEFAULT_NAV_ID, navItems } from "@/data/navigation";
 
-const HEADER_OFFSET = 88;
+const HEADER_OFFSET = 72;
 const SCROLLSPY_LOCK_MS = 420;
 
 /**

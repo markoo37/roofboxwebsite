@@ -1,6 +1,6 @@
 "use client";
 
-import { CarFront } from "lucide-react";
+import { Car } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -82,12 +82,12 @@ export function DesktopNavPill({
     <div className={`relative overflow-visible ${className}`}>
       <span
         className={`nav-car-indicator pointer-events-none absolute left-0 z-10 text-brand-accent ${
-          compact ? "-top-[5px]" : "-top-[6px]"
-        } ${ready ? "nav-car-indicator-ready" : "opacity-0"}`}
+          ready ? "nav-car-indicator-ready" : "opacity-0"
+        }`}
         style={{ transform: `translateX(${carX}px)` }}
         aria-hidden
       >
-        <CarFront size={carSize} strokeWidth={compact ? 2 : 2.25} />
+        <Car size={carSize} strokeWidth={compact ? 2 : 2.25} />
       </span>
 
       <div
@@ -116,7 +116,7 @@ export function DesktopNavPill({
         })}
 
         <span
-          className={`nav-active-underline pointer-events-none absolute bottom-1 left-0 ${
+          className={`nav-active-underline pointer-events-none absolute left-0 ${
             ready ? "nav-active-underline-ready" : "opacity-0"
           }`}
           style={{

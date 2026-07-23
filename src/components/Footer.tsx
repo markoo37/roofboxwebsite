@@ -1,4 +1,5 @@
-import { CarFront, Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { navItems } from "@/data/navigation";
 import { contact } from "@/data/products";
@@ -10,13 +11,20 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-accent">
-                <CarFront className="h-5 w-5 text-brand-accent-foreground" />
+              <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white">
+                <Image
+                  src="/images/tetobox-logo.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-contain"
+                  aria-hidden
+                />
               </span>
-              <span className="font-display text-lg font-bold">Tetőbox</span>
+              <span className="font-display text-lg font-bold">KARGO</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-light-muted">
-              Tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a
+              KARGO tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a
               felszereléshez.
             </p>
             <div className="mt-5 flex gap-3">
@@ -77,7 +85,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border-dark pt-8 text-center text-sm text-text-light/45">
-          © {new Date().getFullYear()} Tetőbox. Minden jog fenntartva.
+          © {new Date().getFullYear()} KARGO. Minden jog fenntartva.
         </div>
       </div>
     </footer>

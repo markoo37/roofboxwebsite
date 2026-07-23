@@ -2,26 +2,20 @@
 
 import { Phone, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { BrandLockup } from "@/components/BrandLockup";
 import { UnifiedNavbar } from "@/components/UnifiedNavbar";
 import { NavLink } from "@/components/NavLink";
 import { contact } from "@/data/products";
 import { navItems } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { useScrolled } from "@/hooks/useScrolled";
+import { usePastHero } from "@/hooks/usePastHero";
 
-/** Show sticky bar once the in-hero nav has left the viewport. */
-const STICKY_THRESHOLD = 120;
-
-/** Match CSS: full desktop nav from 1180px up. */
-const DESKTOP_NAV = "min-[1180px]:block max-[1179px]:hidden";
 const MOBILE_NAV = "min-[1180px]:hidden";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { activeId, activate } = useActiveSection();
-  const scrolled = useScrolled(STICKY_THRESHOLD);
+  const pastHero = usePastHero();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,67 +26,32 @@ export function Header() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      {/* Desktop sticky — only after scroll; mutually exclusive with in-hero bar visibility */}
+      {/* One continuous navbar — same bar from hero, only compact after leaving hero */}
       <div
         data-sticky-nav
-        aria-hidden={!scrolled}
-        className={`sticky-nav-surface ${DESKTOP_NAV} ${
-          scrolled
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
-        }`}
+        data-past-hero={pastHero ? "true" : "false"}
+        className="site-navbar-shell pointer-events-auto"
       >
-        <div className="mx-auto max-w-[91.25rem] px-5 pt-3 pb-3 lg:px-8">
-          <UnifiedNavbar compact />
-        </div>
-      </div>
+        <div className="site-navbar-inner relative">
+          <UnifiedNavbar compact={pastHero} />
 
-      {/* Compact / mobile chrome — menu button; brand+CTA only after scroll */}
-      <div
-        className={`pointer-events-auto sticky-nav-surface ${MOBILE_NAV} ${
-          scrolled
-            ? "border-b border-border-dark bg-brand-darker/88 backdrop-blur-[22px]"
-            : "border-b border-transparent bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-14 max-w-[96rem] items-center justify-between px-4 sm:px-5">
-          <BrandLockup
-            compact
-            className={
-              scrolled ? "opacity-100" : "pointer-events-none opacity-0"
-            }
-          />
-
-          <div className="flex h-10 items-center gap-2">
-            <a
-              href={contact.phoneHref}
-              tabIndex={scrolled ? undefined : -1}
-              aria-hidden={!scrolled}
-              className={`nav-cta-btn nav-cta-btn-compact transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                scrolled ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
-              <Phone className="h-3.5 w-3.5" aria-hidden />
-              Foglalás
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-[12px] border border-white/12 bg-white/10 backdrop-blur-md"
-              aria-expanded={open}
-              aria-controls={menuId}
-              aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
-            >
-              {open ? (
-                <X className="h-4 w-4 text-text-light" aria-hidden />
-              ) : (
-                <>
-                  <span className="block h-px w-4 bg-text-light" />
-                  <span className="block h-px w-2.5 bg-text-light" />
-                </>
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="site-navbar-menu-btn"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
+          >
+            {open ? (
+              <X className="h-4 w-4 text-text-light" aria-hidden />
+            ) : (
+              <>
+                <span className="block h-px w-4 bg-text-light" />
+                <span className="block h-px w-2.5 bg-text-light" />
+              </>
+            )}
+          </button>
         </div>
       </div>
 

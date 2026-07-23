@@ -7,7 +7,7 @@ export function Contact() {
   return (
     <section
       id="kapcsolat"
-      className="scroll-mt-20 bg-brand-card px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      className="scroll-mt-[4.75rem] bg-brand-card px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>
@@ -22,7 +22,7 @@ export function Contact() {
           <Reveal delay={80}>
             <div className="surface-card overflow-hidden rounded-2xl">
               <iframe
-                title="Tetőbox átvételi hely térképe"
+                title="KARGO átvételi hely térképe"
                 src={`https://maps.google.com/maps?q=${contact.mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
                 className="h-64 w-full border-0 lg:h-full lg:min-h-[360px]"
                 loading="lazy"

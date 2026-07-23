@@ -29,7 +29,7 @@ const steps: Step[] = [
     title: "Átvétel és felszerelés",
     description:
       "Szegeden, előre egyeztetett időpontban. Megmutatjuk a rögzítést, vagy együtt szereljük fel.",
-    offsetClass: "md:pt-20 lg:pt-24",
+    offsetClass: "md:pt-16 lg:pt-20",
   },
   {
     icon: RotateCcw,
@@ -56,16 +56,13 @@ function StepCard({
   cardRef,
 }: Omit<Step, "offsetClass"> & { cardRef: (el: HTMLElement | null) => void }) {
   return (
-    <article
-      ref={cardRef}
-      className="relative h-full rounded-2xl border border-brand-border bg-brand-card p-7 shadow-[0_8px_30px_rgba(15,20,25,0.08)] sm:p-8"
-    >
+    <article ref={cardRef} className="how-card">
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft">
-          <Icon className="h-5 w-5 text-brand-accent" strokeWidth={1.75} aria-hidden />
+        <div className="how-icon">
+          <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
         </div>
         <span
-          className="font-display select-none text-4xl font-bold leading-none text-[#ddd9d3] sm:text-[2.75rem]"
+          className="how-step-number font-display select-none text-4xl font-bold leading-none sm:text-[2.75rem]"
           aria-hidden
         >
           {step}
@@ -82,14 +79,13 @@ function StepCard({
 function curvePath(start: Point, end: Point) {
   const dx = Math.max(end.x - start.x, 1);
   const dy = end.y - start.y;
-  // Soft S-curve: leave horizontally, arrive horizontally into the target edge
   const c1 = { x: start.x + dx * 0.45, y: start.y + dy * 0.12 };
   const c2 = { x: end.x - dx * 0.2, y: end.y - dy * 0.12 };
   return `M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`;
 }
 
 function FlowConnectors({ connectors }: { connectors: Connector[] }) {
-  const stroke = "var(--color-brand-accent)";
+  const stroke = "var(--color-brand-connector)";
   if (connectors.length === 0) return null;
 
   return (
@@ -111,30 +107,38 @@ function FlowConnectors({ connectors }: { connectors: Connector[] }) {
             d="M1 1 L7.5 4.5 L1 8"
             fill="none"
             stroke={stroke}
-            strokeWidth="1.5"
+            strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity="0.75"
           />
         </marker>
       </defs>
 
       {connectors.map((c, i) => (
-        <g key={i}>
-          <circle cx={c.start.x} cy={c.start.y} r="2.75" fill={stroke} opacity="0.6" />
+        <g key={i} opacity={0.9}>
+          <circle cx={c.start.x} cy={c.start.y} r="2.5" fill={stroke} />
           <path
             d={curvePath(c.start, c.end)}
             fill="none"
             stroke={stroke}
-            strokeWidth="1.5"
-            strokeDasharray="4.5 5.5"
+            strokeWidth="1.6"
+            strokeDasharray="6 7"
             strokeLinecap="round"
-            opacity="0.6"
             markerEnd="url(#how-flow-arrow)"
           />
         </g>
       ))}
     </svg>
+  );
+}
+
+function MobileRail() {
+  return (
+    <div className="how-mobile-rail" aria-hidden>
+      <span className="how-mobile-rail-line" />
+      <span className="how-mobile-rail-dot" />
+      <span className="how-mobile-rail-line" />
+    </div>
   );
 }
 
@@ -158,15 +162,13 @@ export function HowItWorks() {
     const rb = cardB.getBoundingClientRect();
     const rc = cardC.getBoundingClientRect();
 
-    // Anchors sit flush on the card edges; tip leaves room for the arrowhead
-    const out = 0;
-    const tip = 6;
+    const gap = 8;
+    const tip = 8;
 
     setConnectors([
       {
-        // 01 right edge (upper-mid) → 02 upper-left edge
         start: {
-          x: ra.right - origin.left + out,
+          x: ra.right - origin.left + gap,
           y: ra.top - origin.top + ra.height * 0.28,
         },
         end: {
@@ -175,9 +177,8 @@ export function HowItWorks() {
         },
       },
       {
-        // 02 right edge (mid) → 03 left edge (mid)
         start: {
-          x: rb.right - origin.left + out,
+          x: rb.right - origin.left + gap,
           y: rb.top - origin.top + rb.height * 0.45,
         },
         end: {
@@ -204,7 +205,6 @@ export function HowItWorks() {
 
     window.addEventListener("resize", updateConnectors);
 
-    // Reveal uses transform — remeasure while / after the entrance animation
     const onTransitionEnd = (e: TransitionEvent) => {
       if (e.propertyName === "transform" || e.propertyName === "opacity") {
         updateConnectors();
@@ -212,7 +212,9 @@ export function HowItWorks() {
     };
     container.addEventListener("transitionend", onTransitionEnd);
 
-    const timers = [80, 200, 400, 700].map((ms) => window.setTimeout(updateConnectors, ms));
+    const timers = [80, 200, 400, 700].map((ms) =>
+      window.setTimeout(updateConnectors, ms),
+    );
 
     return () => {
       ro.disconnect();
@@ -225,7 +227,7 @@ export function HowItWorks() {
   return (
     <section
       id="hogyan"
-      className="relative scroll-mt-20 bg-brand-card px-4 pb-24 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pb-28"
+      className="how-section scroll-mt-[4.75rem] px-4 pb-24 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>
@@ -235,7 +237,8 @@ export function HowItWorks() {
             description={
               <>
                 Nincs bonyolult online rendszer: beszélünk, egyeztetünk, és kész.
-                <br className="hidden sm:block" /> Pont, ahogy egy helyi bérlőnél elvárható.
+                <br className="hidden sm:block" /> Pont, ahogy egy helyi bérlőnél
+                elvárható.
               </>
             }
           />
@@ -244,9 +247,10 @@ export function HowItWorks() {
         <div ref={containerRef} className="relative mt-14 md:mt-16 md:pb-6 lg:pb-10">
           <FlowConnectors connectors={connectors} />
 
-          <ol className="relative z-10 grid items-start gap-6 md:grid-cols-3 md:gap-x-14 md:gap-y-6 lg:gap-x-20 xl:gap-x-24">
+          <ol className="relative z-10 grid items-start gap-0 md:grid-cols-3 md:gap-x-14 md:gap-y-6 lg:gap-x-20 xl:gap-x-24">
             {steps.map((item, index) => (
               <li key={item.step} className={`h-full ${item.offsetClass}`}>
+                {index > 0 ? <MobileRail /> : null}
                 <Reveal delay={index * 100} className="h-full">
                   <StepCard
                     icon={item.icon}

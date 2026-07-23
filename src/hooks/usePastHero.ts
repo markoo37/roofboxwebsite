@@ -3,20 +3,29 @@
 import { useEffect, useState } from "react";
 
 /**
- * True once the hero section (#fooldal) has scrolled out of view
- * enough that the sticky navbar should enter its compact state.
+ * Tall hero navbar only at the very top of the page.
+ *
+ * Once the user leaves the hero, the bar stays compact until they scroll
+ * all the way back to the top — so landing on Hogyan működik (which sits
+ * right under the hero) can never re-expand it.
  */
 export function usePastHero() {
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("fooldal");
-    if (!hero) return;
+    const ENTER_COMPACT_Y = 120;
+    const EXIT_COMPACT_Y = 36;
 
     const update = () => {
-      const bottom = hero.getBoundingClientRect().bottom;
-      // Compact when the hero bottom clears the navbar band.
-      setPastHero(bottom < 96);
+      const y = window.scrollY;
+      setPastHero((wasCompact) => {
+        if (!wasCompact) {
+          // Hero mode → compact after a short scroll down
+          return y > ENTER_COMPACT_Y;
+        }
+        // Compact → expand only when back at the very top of the hero
+        return y > EXIT_COMPACT_Y;
+      });
     };
 
     update();

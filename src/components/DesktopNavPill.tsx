@@ -21,7 +21,7 @@ export function DesktopNavPill({
   className = "",
   compact = false,
 }: DesktopNavPillProps) {
-  const carSize = compact ? 14 : 16;
+  const carSize = compact ? 20 : 24;
   const [carX, setCarX] = useState(0);
   const [underline, setUnderline] = useState({ left: 0, width: 0 });
   const [ready, setReady] = useState(false);
@@ -87,7 +87,7 @@ export function DesktopNavPill({
         style={{ transform: `translateX(${carX}px)` }}
         aria-hidden
       >
-        <Car size={carSize} strokeWidth={compact ? 2 : 2.25} />
+        <Car size={carSize} strokeWidth={compact ? 2.1 : 2.35} />
       </span>
 
       <div

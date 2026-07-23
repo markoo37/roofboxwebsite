@@ -58,7 +58,7 @@ export function Hero() {
 
         {/* Spacer matches fixed navbar height so hero content stays aligned */}
         <div
-          className="relative z-20 mx-auto mt-5 h-[3.5rem] w-[calc(100%-1.5rem)] max-w-[91.25rem] sm:mt-6 sm:h-[3.5rem] min-[1180px]:h-[5rem] sm:w-[calc(100%-2.5rem)] lg:w-[calc(100%-4rem)]"
+          className="relative z-20 mx-auto mt-5 h-[3.5rem] w-[calc(100%-1.5rem)] max-w-[91.25rem] sm:mt-6 sm:h-[3.5rem] min-[1180px]:h-[6.5rem] sm:w-[calc(100%-2.5rem)] lg:w-[calc(100%-4rem)]"
           aria-hidden
         />
 

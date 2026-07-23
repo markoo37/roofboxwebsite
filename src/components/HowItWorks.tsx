@@ -206,7 +206,8 @@ export function HowItWorks() {
     window.addEventListener("resize", updateConnectors);
 
     const onTransitionEnd = (e: TransitionEvent) => {
-      if (e.propertyName === "transform" || e.propertyName === "opacity") {
+      // Only reflow connectors after reveal enters — never on card hover chrome
+      if (e.propertyName === "opacity") {
         updateConnectors();
       }
     };
@@ -227,7 +228,7 @@ export function HowItWorks() {
   return (
     <section
       id="hogyan"
-      className="how-section scroll-mt-[4.75rem] px-4 pb-24 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20"
+      className="how-section scroll-mt-[5.5rem] px-4 pb-24 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pb-28 lg:pt-28"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>
@@ -247,11 +248,11 @@ export function HowItWorks() {
         <div ref={containerRef} className="relative mt-14 md:mt-16 md:pb-6 lg:pb-10">
           <FlowConnectors connectors={connectors} />
 
-          <ol className="relative z-10 grid items-start gap-0 md:grid-cols-3 md:gap-x-14 md:gap-y-6 lg:gap-x-20 xl:gap-x-24">
+          <ol className="relative z-10 grid items-start gap-0 overflow-visible md:grid-cols-3 md:gap-x-14 md:gap-y-6 lg:gap-x-20 xl:gap-x-24">
             {steps.map((item, index) => (
-              <li key={item.step} className={`h-full ${item.offsetClass}`}>
+              <li key={item.step} className={`h-full overflow-visible ${item.offsetClass}`}>
                 {index > 0 ? <MobileRail /> : null}
-                <Reveal delay={index * 100} className="h-full">
+                <Reveal delay={index * 100} className="h-full overflow-visible">
                   <StepCard
                     icon={item.icon}
                     step={item.step}

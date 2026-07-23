@@ -18,19 +18,21 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignClass}`}>
       {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent">
+        <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-brand-accent">
           {eyebrow}
         </p>
       ) : null}
       <h2
-        className={`font-display text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl ${
-          eyebrow ? "mt-3" : ""
+        className={`font-display text-3xl font-semibold tracking-[-0.03em] text-brand-dark sm:text-[2.5rem] sm:leading-[1.1] ${
+          eyebrow ? "mt-3.5" : ""
         }`}
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">{description}</p>
+        <p className="mt-5 text-base leading-relaxed text-brand-muted sm:text-[1.0625rem]">
+          {description}
+        </p>
       ) : null}
     </div>
   );

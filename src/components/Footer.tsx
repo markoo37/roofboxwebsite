@@ -16,7 +16,7 @@ export function Footer() {
               <span className="font-display text-lg font-bold">Tetőbox</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-light-muted">
-              Tetőbox bérlés Budapesten. Thule és Hapro modellek, személyes átvétel, segítség a
+              Tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a
               felszereléshez.
             </p>
             <div className="mt-5 flex gap-3">

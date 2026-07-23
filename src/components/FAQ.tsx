@@ -11,7 +11,10 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="gyik" className="scroll-mt-20 bg-brand-surface px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="gyik"
+      className="scroll-mt-20 bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+    >
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <SectionHeading
@@ -22,7 +25,7 @@ export function FAQ() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="mt-12 divide-y divide-brand-border rounded-xl border border-brand-border bg-brand-card">
+          <div className="surface-card mt-14 divide-y divide-brand-border overflow-hidden rounded-2xl">
             {faqItems.map((item, index) => {
               const isOpen = openIndex === index;
               const panelId = `faq-panel-${index}`;
@@ -32,7 +35,7 @@ export function FAQ() {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-brand-surface-muted/70"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left transition-colors hover:bg-brand-surface-muted/60 sm:px-6"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
@@ -44,7 +47,9 @@ export function FAQ() {
                     />
                   </button>
                   <AccordionPanel open={isOpen} id={panelId}>
-                    <div className="px-5 pb-4 text-sm leading-relaxed text-brand-muted">{item.answer}</div>
+                    <div className="px-5 pb-5 text-sm leading-relaxed text-brand-muted sm:px-6">
+                      {item.answer}
+                    </div>
                   </AccordionPanel>
                 </div>
               );

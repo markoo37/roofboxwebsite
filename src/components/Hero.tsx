@@ -1,89 +1,122 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  MapPin,
+  Wrench,
+} from "lucide-react";
 import Image from "next/image";
-import { BrandLockup } from "@/components/BrandLockup";
-import { DesktopNavPill } from "@/components/DesktopNavPill";
+import type { LucideIcon } from "lucide-react";
+import { UnifiedNavbar } from "@/components/UnifiedNavbar";
 import { NavLink } from "@/components/NavLink";
-import { contact } from "@/data/products";
 
-const stats = [
-  { label: "Méret", value: "3 modell" },
-  { label: "Szolgáltatás", value: "Felszerelés" },
-  { label: "Átvétel", value: "Budapest" },
+type InfoItem = {
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+};
+
+const infoItems: InfoItem[] = [
+  {
+    title: "3 modell",
+    description: "Többféle méret, minden utazáshoz",
+    Icon: BriefcaseBusiness,
+  },
+  {
+    title: "Felszerelés",
+    description: "Segítünk a helyszínen, gyorsan és biztonságosan",
+    Icon: Wrench,
+  },
+  {
+    title: "Szeged",
+    description: "Kényelmes átvétel a város több pontján",
+    Icon: MapPin,
+  },
+  {
+    title: "Rugalmas foglalás",
+    description: "Online foglalás, rugalmas lemondással",
+    Icon: CalendarDays,
+  },
 ];
 
 export function Hero() {
   return (
-    <section
-      id="fooldal"
-      className="hero-frame relative px-3 pb-4 pt-3 sm:px-3.5 sm:pb-4 sm:pt-3 lg:px-2 lg:pb-3 lg:pt-2 xl:px-2.5"
-    >
-      <div className="hero-shell relative mx-auto flex min-h-[min(92vh,920px)] w-full max-w-none flex-col overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem]">
-        <div className="absolute inset-0 overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem]">
+    <section id="fooldal" className="hero-frame relative px-3 pb-20 pt-3 sm:px-4 sm:pb-24 sm:pt-4 lg:px-5 lg:pb-28 lg:pt-5">
+      <div className="hero-shell relative mx-auto flex h-[calc(100svh-10.5rem)] min-h-[560px] max-h-[820px] w-full flex-col overflow-hidden rounded-[1.75rem] sm:min-h-[620px] sm:rounded-[1.85rem] lg:h-[calc(100svh-11rem)] lg:min-h-[680px] lg:max-h-[860px] lg:rounded-[2rem]">
+        <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
           <Image
             src="/images/hero-image.png"
-            alt="Tetőbox egy autón hegyi úton"
+            alt="Prémium tetőbox egy SUV-n hegyi tó mellett"
             fill
             priority
-            className="object-cover object-[68%_center] sm:object-center"
+            className="object-cover object-[72%_center] sm:object-[70%_center] lg:object-[68%_center]"
             sizes="100vw"
           />
           <div className="hero-overlay absolute inset-0" aria-hidden />
         </div>
 
-        <div className="hero-nav-enter relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 pt-8 sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
-          <BrandLockup />
-
-          <DesktopNavPill className="hidden lg:block" />
-
-          <div className="flex h-11 items-center justify-end gap-2">
-            <a href={contact.phoneHref} className="nav-cta-btn nav-cta-btn-hero hidden sm:inline-flex">
-              <Phone className="h-4 w-4" aria-hidden />
-              Foglalás
-            </a>
-            <div className="h-11 w-11 sm:hidden" aria-hidden />
-          </div>
+        <div className="hero-nav-enter relative z-20 mx-auto mt-5 w-[calc(100%-1.5rem)] max-w-[91.25rem] sm:mt-6 sm:w-[calc(100%-2.5rem)] lg:mt-6 lg:w-[calc(100%-4rem)]">
+          {/* Single in-hero navbar — mobile menu button lives in Header */}
+          <UnifiedNavbar />
         </div>
 
-        <div className="relative z-10 flex flex-1 flex-col justify-end px-5 pb-0 pt-8 sm:px-8 lg:px-10">
-          <div className="mb-8 max-w-[36rem] lg:mb-10">
-            <h1 className="font-display hero-enter text-[clamp(2.75rem,5.8vw,5rem)] font-[650] leading-[0.95] tracking-[-0.045em] text-text-light">
+        <div className="relative z-10 flex flex-1 flex-col justify-center px-5 pb-24 pt-6 sm:px-8 sm:pb-28 lg:px-10 lg:pb-32 xl:px-14">
+          <div className="hero-content max-w-[42rem] lg:max-w-[44rem]">
+            <p className="hero-enter hero-eyebrow">
+              Tetőboxbérlés • Szeged
+            </p>
+
+            <h1 className="font-display hero-enter hero-enter-delay-1 hero-heading">
               Több hely
               <br />
               az utazáshoz.
             </h1>
 
-            <p className="hero-enter hero-enter-delay-1 mt-5 max-w-[28rem] text-[15px] leading-[1.55] text-text-light/75 sm:mt-6 sm:text-base">
-              Tetőboxbérlés Budapesten három méretben. Segítünk kiválasztani a
-              megfelelő modellt, és kérésre a felszerelésben is.
+            <p className="hero-enter hero-enter-delay-2 hero-lead">
+              Prémium tetőboxok gyors felszereléssel,
+              <br className="hidden sm:block" />
+              rugalmas átvétellel és egyszerű foglalással.
             </p>
-          </div>
 
-          <div className="hero-enter hero-enter-delay-2 hero-bottom-bar">
-            <NavLink
-              href="#modellek"
-              variant="plain"
-              className="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-brand-accent px-6 text-[14px] font-semibold text-brand-accent-foreground transition-colors duration-200 hover:bg-brand-accent-hover active:bg-brand-accent-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-            >
-              Modellek és árak
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-            </NavLink>
+            <div className="hero-enter hero-enter-delay-3 hero-actions">
+              <NavLink
+                href="#modellek"
+                variant="plain"
+                className="hero-btn hero-btn-primary"
+              >
+                Modellek és árak
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              </NavLink>
 
-            <dl className="grid min-w-0 flex-1 grid-cols-3 gap-4 sm:gap-10 lg:gap-16">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-brand-muted">
-                    {stat.label}
-                  </dt>
-                  <dd className="font-display mt-1 text-base font-semibold tracking-[-0.02em] text-brand-dark sm:text-lg">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+              <NavLink
+                href="#hogyan"
+                variant="plain"
+                className="hero-btn hero-btn-secondary"
+              >
+                Hogyan működik
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              </NavLink>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div className="hero-enter hero-enter-delay-3 hero-info-panel relative z-30 mx-auto -mt-16 w-[calc(100%-0.5rem)] max-w-[87.5rem] sm:-mt-[4.5rem] sm:w-[calc(100%-1.5rem)] lg:-mt-20 lg:w-[calc(100%-5.5rem)]">
+        <ul className="hero-info-grid">
+          {infoItems.map(({ title, description, Icon }) => (
+            <li key={title} className="hero-info-item">
+              <span className="hero-info-icon" aria-hidden>
+                <Icon className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <div className="min-w-0">
+                <p className="hero-info-title">{title}</p>
+                <p className="hero-info-desc">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

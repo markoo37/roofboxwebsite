@@ -5,7 +5,7 @@ import { products } from "@/data/products";
 
 export function ProductGrid() {
   return (
-    <section id="modellek" className="scroll-mt-20 bg-brand-card px-4 py-20 sm:px-6 lg:px-8">
+    <section id="modellek" className="scroll-mt-20 bg-brand-surface px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
@@ -15,7 +15,7 @@ export function ProductGrid() {
           />
         </Reveal>
 
-        <div id="arak" className="mt-12 grid gap-6 scroll-mt-24 lg:grid-cols-3">
+        <div id="arak" className="mt-14 grid gap-7 scroll-mt-24 lg:grid-cols-3">
           {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 90}>
               <ProductCard product={product} />

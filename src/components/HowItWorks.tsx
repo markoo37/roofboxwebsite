@@ -28,7 +28,7 @@ const steps: Step[] = [
     step: "02",
     title: "Átvétel és felszerelés",
     description:
-      "Budapesten, előre egyeztetett időpontban. Megmutatjuk a rögzítést, vagy együtt szereljük fel.",
+      "Szegeden, előre egyeztetett időpontban. Megmutatjuk a rögzítést, vagy együtt szereljük fel.",
     offsetClass: "md:pt-20 lg:pt-24",
   },
   {
@@ -58,7 +58,7 @@ function StepCard({
   return (
     <article
       ref={cardRef}
-      className="relative h-full rounded-2xl border border-black/[0.04] bg-white p-7 shadow-[0_10px_30px_rgba(24,32,40,0.06)] sm:p-8"
+      className="relative h-full rounded-2xl border border-brand-border bg-brand-card p-7 shadow-[0_8px_30px_rgba(15,20,25,0.08)] sm:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft">
@@ -225,7 +225,7 @@ export function HowItWorks() {
   return (
     <section
       id="hogyan"
-      className="relative scroll-mt-20 bg-brand-surface px-4 pb-24 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pb-28"
+      className="relative scroll-mt-20 bg-brand-card px-4 pb-24 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pb-28"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>

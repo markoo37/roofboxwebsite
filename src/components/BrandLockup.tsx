@@ -17,21 +17,24 @@ export function BrandLockup({ className = "", compact = false }: BrandLockupProp
       href="#fooldal"
       variant="plain"
       onNavigate={() => activate("fooldal")}
-      className={`group inline-flex items-center gap-2.5 text-text-light transition-opacity duration-200 hover:opacity-80 ${
+      className={`group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-text-light transition-opacity duration-200 hover:opacity-85 ${
         compact ? "h-8 gap-2" : "h-11"
       } ${className}`}
     >
       <span
-        className={`flex shrink-0 items-center justify-center rounded-md bg-brand-accent text-brand-accent-foreground transition-colors duration-200 group-hover:bg-brand-accent-hover ${
-          compact ? "h-7 w-7" : "h-9 w-9"
+        className={`flex shrink-0 items-center justify-center rounded-[10px] bg-brand-accent text-brand-accent-foreground transition-colors duration-200 group-hover:bg-brand-accent-hover ${
+          compact ? "h-8 w-8 rounded-[9px]" : "h-11 w-11"
         }`}
         aria-hidden
       >
-        <CarFront className={compact ? "h-3.5 w-3.5" : "h-[18px] w-[18px]"} strokeWidth={2.25} />
+        <CarFront
+          className={compact ? "h-3.5 w-3.5" : "h-5 w-5"}
+          strokeWidth={2.25}
+        />
       </span>
       <span
-        className={`font-display font-[650] leading-none tracking-[-0.045em] ${
-          compact ? "text-base" : "text-xl sm:text-[1.375rem]"
+        className={`font-display shrink-0 font-semibold leading-none tracking-[-0.04em] ${
+          compact ? "text-[17px]" : "text-[22px] sm:text-[23px]"
         }`}
       >
         Tetőbox

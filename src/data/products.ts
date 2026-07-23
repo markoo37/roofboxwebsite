@@ -97,10 +97,10 @@ export const contact = {
   phoneHref: "tel:+36301234567",
   email: "info@tetobox.hu",
   emailHref: "mailto:info@tetobox.hu",
-  address: "Budapest, IV. kerület",
+  address: "Szeged",
   addressDetail: "Pontos címet foglaláskor küldünk.",
   hours: "H-P: 8:00-18:00 · Szo: 9:00-13:00",
-  mapQuery: "Budapest+IV+kerület",
+  mapQuery: "Szeged",
 };
 
 export const faqItems = [

@@ -18,11 +18,11 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article
       id={`product-${product.id}`}
-      className="scroll-mt-28 flex h-full flex-col overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm transition-shadow duration-300 hover:shadow-md"
+      className="surface-card surface-card-interactive scroll-mt-28 flex h-full flex-col overflow-hidden rounded-2xl"
     >
-      <div className="relative aspect-[16/10] bg-brand-surface">
+      <div className="relative aspect-[16/10] bg-brand-surface-muted">
         {product.popular ? (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-accent px-2.5 py-0.5 text-[11px] font-semibold text-brand-accent-foreground">
+          <span className="absolute left-3 top-3 z-10 rounded-md bg-brand-badge px-2.5 py-1 text-[10px] font-medium tracking-[0.04em] text-brand-badge-foreground">
             Legnépszerűbb
           </span>
         ) : null}
@@ -36,10 +36,10 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand-accent">
           {product.brand}
         </p>
-        <h3 className="font-display mt-1 text-lg font-semibold tracking-[-0.02em] text-brand-dark">
+        <h3 className="font-display mt-1.5 text-lg font-semibold tracking-[-0.02em] text-brand-dark">
           {product.name}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-brand-muted">
@@ -97,7 +97,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
             <p className="mt-2 text-center text-xs text-brand-muted">
               Példa: 5 nap ={" "}
-              <span className="font-semibold text-brand-accent">
+              <span className="font-semibold text-brand-dark">
                 {exampleTripPrice(product.pricing.daily, 5)}
               </span>
             </p>
@@ -133,7 +133,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <button
             type="button"
             onClick={() => setExpanded((value) => !value)}
-            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-full border border-brand-border px-3 py-2.5 text-sm font-medium text-brand-dark transition hover:bg-brand-surface"
+            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-[12px] border border-brand-border px-3 py-2.5 text-sm font-medium text-brand-dark transition hover:bg-brand-surface"
             aria-expanded={expanded}
             aria-controls={panelId}
           >
@@ -144,7 +144,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </button>
           <a
             href={contact.phoneHref}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-accent px-3 py-2.5 text-sm font-semibold text-brand-accent-foreground transition hover:bg-brand-accent-hover active:bg-brand-accent-active"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-brand-accent px-3 py-2.5 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover hover:shadow-[0_8px_22px_var(--color-accent-shadow)] active:translate-y-0 active:bg-brand-accent-active"
           >
             <Phone className="h-4 w-4" />
             Foglalás

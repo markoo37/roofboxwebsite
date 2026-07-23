@@ -13,9 +13,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Tetőbox bérlés Budapesten",
+  title: "Tetőbox bérlés Szegeden",
   description:
-    "Thule és Hapro tetőboxok bérlése Budapesten. Átvétel a IV. kerületben, személyes segítség a felszereléshez, napi, heti és havi díjak.",
+    "Thule és Hapro tetőboxok bérlése Szegeden. Személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
 };
 
 export default function RootLayout({

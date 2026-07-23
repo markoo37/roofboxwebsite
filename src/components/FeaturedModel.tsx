@@ -12,12 +12,18 @@ const highlights = [
 
 export function FeaturedModel() {
   return (
-    <section id="kiemelt" className="scroll-mt-24 border-y border-brand-border bg-brand-surface px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
+    <section
+      id="kiemelt"
+      className="scroll-mt-24 border-y border-brand-border bg-brand-section-soft px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <Reveal>
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-full w-full rounded-xl bg-brand-accent-soft" aria-hidden />
-            <div className="relative overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm">
+            <div
+              className="absolute -left-3 -top-3 h-full w-full rounded-2xl bg-brand-accent-soft"
+              aria-hidden
+            />
+            <div className="surface-card relative overflow-hidden rounded-2xl">
               <Image
                 src="/images/thule_base.png"
                 alt={featuredProduct.name}
@@ -31,33 +37,35 @@ export function FeaturedModel() {
 
         <Reveal delay={120}>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent">
+            <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-brand-accent">
               Kiemelt ajánlat
             </p>
-            <h2 className="font-display mt-3 text-3xl font-bold text-brand-dark sm:text-4xl">
+            <h2 className="font-display mt-3.5 text-3xl font-semibold tracking-[-0.03em] text-brand-dark sm:text-[2.5rem] sm:leading-[1.1]">
               {featuredProduct.name}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-brand-muted">{featuredProduct.tagline}</p>
+            <p className="mt-5 text-base leading-relaxed text-brand-muted">
+              {featuredProduct.tagline}
+            </p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-8 space-y-3.5">
               {highlights.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-brand-dark">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" strokeWidth={2} />
                   {item}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <div className="rounded-lg bg-brand-surface-muted px-5 py-3">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <div className="rounded-[12px] border border-brand-border bg-brand-card px-5 py-3">
                 <p className="text-xs text-brand-muted">Napi díj</p>
-                <p className="font-display text-xl font-bold text-brand-dark">
+                <p className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                   {formatPrice(featuredProduct.pricing.daily)}
                 </p>
               </div>
-              <div className="rounded-lg bg-brand-surface-muted px-5 py-3">
+              <div className="rounded-[12px] border border-brand-border bg-brand-card px-5 py-3">
                 <p className="text-xs text-brand-muted">Heti díj</p>
-                <p className="font-display text-xl font-bold text-brand-dark">
+                <p className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                   {formatPrice(featuredProduct.pricing.weekly)}
                 </p>
               </div>
@@ -65,9 +73,9 @@ export function FeaturedModel() {
 
             <a
               href={contact.phoneHref}
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent-foreground transition hover:bg-brand-accent-hover active:bg-brand-accent-active"
+              className="mt-8 inline-flex items-center gap-2 rounded-[12px] bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover hover:shadow-[0_8px_22px_var(--color-accent-shadow)] active:translate-y-0 active:bg-brand-accent-active"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4" aria-hidden />
               Érdeklődöm a Motion XL iránt
             </a>
           </div>

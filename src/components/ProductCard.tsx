@@ -14,11 +14,11 @@ export function ProductCard({ product, onShowDetails }: ProductCardProps) {
   return (
     <article
       id={`product-${product.id}`}
-      className="product-card scroll-mt-28 flex h-full flex-col overflow-hidden rounded-2xl"
+      className="product-card scroll-mt-28 flex h-full flex-col overflow-hidden rounded-md"
     >
       <div className="product-card-media relative aspect-[16/10]">
         {product.popular ? (
-          <span className="absolute left-3 top-3 z-10 rounded-md bg-brand-badge px-2.5 py-1 text-[10px] font-medium tracking-[0.04em] text-brand-badge-foreground">
+          <span className="absolute left-3 top-3 z-10 rounded-xs bg-brand-badge px-2.5 py-1 text-[10px] font-medium tracking-[0.04em] text-brand-badge-foreground">
             Legnépszerűbb
           </span>
         ) : null}
@@ -32,13 +32,13 @@ export function ProductCard({ product, onShowDetails }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand-accent">
+        <p className="font-subtext text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent">
           {product.brand}
         </p>
         <h3 className="font-display mt-1.5 text-lg font-semibold tracking-[-0.02em] text-brand-dark">
           {product.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-brand-muted">
+        <p className="font-subtext mt-1.5 line-clamp-2 text-sm leading-relaxed text-brand-muted">
           {product.tagline}
         </p>
 

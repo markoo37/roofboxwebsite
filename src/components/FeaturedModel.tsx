@@ -20,10 +20,10 @@ export function FeaturedModel() {
         <Reveal>
           <div className="relative">
             <div
-              className="absolute -left-3 -top-3 h-full w-full rounded-2xl bg-brand-accent-soft"
+              className="absolute -left-3 -top-3 h-full w-full rounded-md bg-brand-accent-soft"
               aria-hidden
             />
-            <div className="surface-card relative overflow-hidden rounded-2xl">
+            <div className="surface-card relative overflow-hidden rounded-md">
               <Image
                 src={featuredProduct.image}
                 alt={featuredProduct.name}
@@ -37,13 +37,13 @@ export function FeaturedModel() {
 
         <Reveal delay={120}>
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-brand-accent">
+            <p className="font-subtext text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">
               Kiemelt ajánlat
             </p>
-            <h2 className="font-display mt-3.5 text-3xl font-semibold tracking-[-0.03em] text-brand-dark sm:text-[2.5rem] sm:leading-[1.1]">
+            <h2 className="font-title mt-3.5 text-3xl text-brand-dark sm:text-[2.5rem] sm:leading-[1.1]">
               {featuredProduct.name}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-brand-muted">
+            <p className="font-subtext mt-5 text-base leading-relaxed text-brand-muted">
               {featuredProduct.tagline}
             </p>
 
@@ -57,13 +57,13 @@ export function FeaturedModel() {
             </ul>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <div className="rounded-[12px] border border-brand-border bg-brand-card px-5 py-3">
+              <div className="rounded-sm border border-brand-border bg-brand-card px-5 py-3">
                 <p className="text-xs text-brand-muted">Napi díj</p>
                 <p className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                   {formatPrice(featuredProduct.pricing.daily)}
                 </p>
               </div>
-              <div className="rounded-[12px] border border-brand-border bg-brand-card px-5 py-3">
+              <div className="rounded-sm border border-brand-border bg-brand-card px-5 py-3">
                 <p className="text-xs text-brand-muted">Heti díj</p>
                 <p className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                   {formatPrice(featuredProduct.pricing.weekly)}
@@ -73,7 +73,7 @@ export function FeaturedModel() {
 
             <a
               href={contact.phoneHref}
-              className="mt-8 inline-flex items-center gap-2 rounded-[12px] bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover hover:shadow-[0_8px_22px_var(--color-accent-shadow)] active:translate-y-0 active:bg-brand-accent-active"
+              className="mt-8 inline-flex items-center gap-2 rounded-sm bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover hover:shadow-[0_8px_22px_var(--color-accent-shadow)] active:translate-y-0 active:bg-brand-accent-active"
             >
               <Phone className="h-4 w-4" aria-hidden />
               Érdeklődöm a Motion XL iránt

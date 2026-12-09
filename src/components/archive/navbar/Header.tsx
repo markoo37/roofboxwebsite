@@ -2,7 +2,7 @@
 
 import { Phone, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { UnifiedNavbar } from "@/components/UnifiedNavbar";
+import { UnifiedNavbar } from "@/components/archive/navbar/UnifiedNavbar";
 import { NavLink } from "@/components/NavLink";
 import { contact } from "@/data/products";
 import { navItems } from "@/data/navigation";
@@ -84,7 +84,7 @@ export function Header() {
           <a
             href={contact.phoneHref}
             onClick={() => setOpen(false)}
-            className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-[12px] bg-brand-accent px-4 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover active:translate-y-0 active:bg-brand-accent-active"
+            className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-brand-accent px-4 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover active:translate-y-0 active:bg-brand-accent-active"
           >
             <Phone className="h-4 w-4" aria-hidden />
             Foglalás telefonon

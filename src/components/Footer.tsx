@@ -21,10 +21,10 @@ export function Footer() {
                   aria-hidden
                 />
               </span>
-              <span className="font-display text-lg font-bold">KARGO</span>
+              <span className="font-display text-lg font-bold">Napfény tetőbox</span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-light-muted">
-              KARGO tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a
+            <p className="font-subtext mt-4 max-w-sm text-base leading-relaxed text-text-light-muted">
+              Tetőbox bérlés Szegeden, a Napfény városában. Thule és Hapro modellek, személyes átvétel, segítség a
               felszereléshez.
             </p>
             <div className="mt-5 flex gap-3">
@@ -33,7 +33,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-text-light/10 transition hover:bg-text-light/20"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-text-light/10 transition hover:bg-text-light/20"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -42,7 +42,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-text-light/10 transition hover:bg-text-light/20"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-text-light/10 transition hover:bg-text-light/20"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -85,7 +85,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border-dark pt-8 text-center text-sm text-text-light/45">
-          © {new Date().getFullYear()} KARGO. Minden jog fenntartva.
+          © {new Date().getFullYear()} Napfény tetőbox. Minden jog fenntartva.
         </div>
       </div>
     </footer>

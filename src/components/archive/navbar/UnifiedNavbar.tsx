@@ -1,8 +1,7 @@
 "use client";
 
 import { Phone } from "lucide-react";
-import { BrandLockup } from "@/components/BrandLockup";
-import { DesktopNavPill } from "@/components/DesktopNavPill";
+import { DesktopNavPill } from "@/components/archive/navbar/DesktopNavPill";
 import { contact } from "@/data/products";
 
 type UnifiedNavbarProps = {
@@ -26,9 +25,9 @@ export function UnifiedNavbar({
       } ${className}`}
       aria-label="Fő navigáció"
     >
-      <div className="unified-navbar-brand">
-        <BrandLockup compact={compact} />
-      </div>
+      {/* Brand hidden for now; empty cell keeps links centered, CTA right */}
+      <div className="unified-navbar-brand" aria-hidden />
+
 
       <div className="unified-navbar-links">
         <DesktopNavPill compact={compact} />

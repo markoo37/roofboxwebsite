@@ -25,7 +25,7 @@ export function FAQ() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="surface-card mt-14 divide-y divide-brand-border overflow-hidden rounded-2xl">
+          <div className="surface-card mt-14 divide-y divide-brand-border overflow-hidden rounded-md">
             {faqItems.map((item, index) => {
               const isOpen = openIndex === index;
               const panelId = `faq-panel-${index}`;
@@ -47,7 +47,7 @@ export function FAQ() {
                     />
                   </button>
                   <AccordionPanel open={isOpen} id={panelId}>
-                    <div className="px-5 pb-5 text-sm leading-relaxed text-brand-muted sm:px-6">
+                    <div className="font-subtext px-5 pb-5 text-base leading-relaxed text-brand-muted sm:px-6">
                       {item.answer}
                     </div>
                   </AccordionPanel>

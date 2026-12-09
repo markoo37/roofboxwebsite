@@ -155,7 +155,7 @@ export function ModelDetailsDialog({
           </div>
 
           <div className="model-dialog-content">
-            <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-brand-accent">
+            <p className="font-subtext text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent">
               {product.brand}
             </p>
             <h2
@@ -166,7 +166,7 @@ export function ModelDetailsDialog({
             </h2>
             <p
               id={descriptionId}
-              className="mt-3 text-[15px] leading-relaxed text-brand-muted"
+              className="font-subtext mt-3 text-base leading-relaxed text-brand-muted"
             >
               {product.tagline}
             </p>

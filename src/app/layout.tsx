@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+const satoshi = localFont({
+  src: "../../public/fonts/Satoshi_Complete/Fonts/TTF/Satoshi-Variable.ttf",
+  variable: "--font-satoshi",
+  weight: "300 900",
+  display: "swap",
 });
 
-const interTight = Inter_Tight({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-inter-tight",
+const spaceGrotesk = localFont({
+  src: "../../public/fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "KARGO — Tetőbox bérlés Szegeden",
+  title: "Napfény tetőbox — Tetőbox bérlés Szegeden, a Napfény városában",
   description:
-    "KARGO tetőbox bérlés Szegeden. Thule és Hapro modellek, személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
+    "Napfény tetőbox: tetőbox bérlés Szegeden, a Napfény városában. Thule és Hapro modellek, személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
 };
 
 export default function RootLayout({
@@ -25,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="hu">
-      <body className={`${inter.variable} ${interTight.variable} antialiased`}>{children}</body>
+      <body className={`${satoshi.variable} ${spaceGrotesk.variable} antialiased`}>{children}</body>
     </html>
   );
 }

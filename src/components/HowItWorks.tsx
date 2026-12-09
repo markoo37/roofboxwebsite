@@ -71,7 +71,7 @@ function StepCard({
       <h3 className="font-display mt-6 text-xl font-semibold tracking-tight text-brand-dark">
         {title}
       </h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-brand-muted">{description}</p>
+      <p className="font-subtext mt-3 text-base leading-relaxed text-brand-muted">{description}</p>
     </article>
   );
 }

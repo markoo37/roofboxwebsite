@@ -18,14 +18,14 @@ export function Testimonials() {
         <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-7">
           {testimonials.map((item, index) => (
             <Reveal key={item.name} delay={index * 90}>
-              <figure className="surface-card flex h-full flex-col rounded-2xl p-6 sm:p-7">
+              <figure className="surface-card flex h-full flex-col rounded-md p-6 sm:p-7">
                 <Quote className="h-7 w-7 text-brand-accent/45" aria-hidden />
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-dark">
                   „{item.quote}”
                 </blockquote>
                 <figcaption className="mt-6 border-t border-brand-border pt-4">
                   <p className="font-medium text-brand-dark">{item.name}</p>
-                  <p className="mt-1 text-xs text-brand-muted">{item.context}</p>
+                  <p className="font-subtext mt-1 text-sm text-brand-muted">{item.context}</p>
                 </figcaption>
               </figure>
             </Reveal>

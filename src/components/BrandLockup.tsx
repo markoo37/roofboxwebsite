@@ -42,7 +42,7 @@ export function BrandLockup({ className = "", compact = false }: BrandLockupProp
           compact ? "text-[17px]" : "text-[21px] sm:text-[22px]"
         }`}
       >
-        KARGO
+        Napfény tetőbox
       </span>
     </NavLink>
   );

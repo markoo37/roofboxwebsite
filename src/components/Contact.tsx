@@ -20,9 +20,9 @@ export function Contact() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <Reveal delay={80}>
-            <div className="surface-card overflow-hidden rounded-2xl">
+            <div className="surface-card overflow-hidden rounded-md">
               <iframe
-                title="KARGO átvételi hely térképe"
+                title="Napfény tetőbox átvételi hely térképe"
                 src={`https://maps.google.com/maps?q=${contact.mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
                 className="h-64 w-full border-0 lg:h-full lg:min-h-[360px]"
                 loading="lazy"
@@ -32,7 +32,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={160}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-border-dark bg-brand-elevated p-8 text-text-light sm:p-9">
+            <div className="flex h-full flex-col justify-between rounded-md border border-border-dark bg-brand-elevated p-8 text-text-light sm:p-9">
               <div>
                 <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">
                   Elérhetőségek
@@ -42,7 +42,7 @@ export function Contact() {
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden />
                     <div>
                       <p className="font-medium">{contact.address}</p>
-                      <p className="mt-1 text-sm text-text-light-muted">
+                      <p className="font-subtext mt-1 text-sm text-text-light-muted">
                         {contact.addressDetail}
                       </p>
                     </div>
@@ -67,7 +67,7 @@ export function Contact() {
                   </li>
                   <li className="flex gap-3">
                     <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden />
-                    <p className="text-sm text-text-light-muted">{contact.hours}</p>
+                    <p className="font-subtext text-sm text-text-light-muted">{contact.hours}</p>
                   </li>
                 </ul>
               </div>
@@ -75,14 +75,14 @@ export function Contact() {
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={contact.phoneHref}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[12px] bg-brand-accent px-5 py-3 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover active:translate-y-0 active:bg-brand-accent-active"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-brand-accent px-5 py-3 text-sm font-semibold text-brand-accent-foreground shadow-[0_6px_18px_var(--color-accent-shadow)] transition duration-200 hover:-translate-y-px hover:bg-brand-accent-hover active:translate-y-0 active:bg-brand-accent-active"
                 >
                   <Phone className="h-4 w-4" aria-hidden />
                   Hívás most
                 </a>
                 <a
                   href={contact.emailHref}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[12px] border border-border-dark px-5 py-3 text-sm font-semibold text-text-light transition hover:bg-text-light/10"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-border-dark px-5 py-3 text-sm font-semibold text-text-light transition hover:bg-text-light/10"
                 >
                   <Mail className="h-4 w-4" aria-hidden />
                   E-mail küldése

@@ -10,6 +10,7 @@ type NavLinkProps = {
   variant?: "default" | "plain";
   onNavigate?: () => void;
   ariaCurrent?: "page" | undefined;
+  ariaLabel?: string;
 };
 
 export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
@@ -21,6 +22,7 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
       variant = "default",
       onNavigate,
       ariaCurrent,
+      ariaLabel,
     },
     ref,
   ) {
@@ -40,6 +42,7 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
         href={href}
         onClick={handleClick}
         aria-current={ariaCurrent}
+        aria-label={ariaLabel}
         className={`${variant === "default" ? "nav-link" : "nav-link-plain"} ${className}`}
       >
         {children}

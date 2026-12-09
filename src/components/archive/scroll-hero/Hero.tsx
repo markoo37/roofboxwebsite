@@ -138,7 +138,7 @@ export function Hero() {
             },
           });
 
-          // 1 — crop the full-bleed photo down to the roofbox window
+          // 1 - crop the full-bleed photo down to the roofbox window
           tl.fromTo(
             ".sh-media",
             { clipPath: "inset(0px 0px 0px 0px)" },
@@ -148,7 +148,7 @@ export function Hero() {
             .to(".sh-scrim", { opacity: 0, duration: 0.7 }, 0)
             .to(".sh-intro", { autoAlpha: 0, y: -shift, duration: 0.4, ease: "power1.out" }, 0);
 
-          // 2 — text panels take turns on the free side while the photo holds
+          // 2 - text panels take turns on the free side while the photo holds
           const items = gsap.utils.toArray<HTMLElement>(".sh-panel");
           let at = 0.8;
           items.forEach((el, i) => {

@@ -2,6 +2,7 @@
 
 import { Check, Phone, X } from "lucide-react";
 import Image from "next/image";
+import { getLenis } from "@/lib/smoothScroll";
 import {
   useCallback,
   useEffect,
@@ -47,6 +48,7 @@ export function ModelDetailsDialog({
     previouslyFocused.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    getLenis()?.stop();
 
     const frame = window.requestAnimationFrame(() => {
       const dialog = dialogRef.current;
@@ -58,6 +60,7 @@ export function ModelDetailsDialog({
     return () => {
       window.cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
+      getLenis()?.start();
       previouslyFocused.current?.focus?.();
     };
   }, [open]);
@@ -126,6 +129,7 @@ export function ModelDetailsDialog({
       <div
         ref={dialogRef}
         role="dialog"
+        data-lenis-prevent
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
@@ -268,7 +272,7 @@ export function ModelDetailsDialog({
               className="model-dialog-cta"
             >
               <Phone className="h-4 w-4" aria-hidden />
-              Foglalás — {product.name}
+              {product.name} foglalása
             </a>
           </div>
         </div>

@@ -206,7 +206,7 @@ export function HowItWorks() {
     window.addEventListener("resize", updateConnectors);
 
     const onTransitionEnd = (e: TransitionEvent) => {
-      // Only reflow connectors after reveal enters — never on card hover chrome
+      // Only reflow connectors after reveal enters - never on card hover chrome
       if (e.propertyName === "opacity") {
         updateConnectors();
       }

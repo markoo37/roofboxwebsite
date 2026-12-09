@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Tall hero navbar only at the very top of the page.
  *
  * Once the user leaves the hero, the bar stays compact until they scroll
- * all the way back to the top — so landing on Hogyan működik (which sits
+ * all the way back to the top - so landing on Hogyan működik (which sits
  * right under the hero) can never re-expand it.
  */
 export function usePastHero() {

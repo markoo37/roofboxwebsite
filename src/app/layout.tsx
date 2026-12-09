@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -17,7 +18,7 @@ const spaceGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Napfény tetőbox — Tetőbox bérlés Szegeden, a Napfény városában",
+  title: "Napfény tetőbox | Tetőbox bérlés Szegeden, a Napfény városában",
   description:
     "Napfény tetőbox: tetőbox bérlés Szegeden, a Napfény városában. Thule és Hapro modellek, személyes átvétel, segítség a felszereléshez, napi, heti és havi díjak.",
 };
@@ -29,7 +30,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="hu">
-      <body className={`${satoshi.variable} ${spaceGrotesk.variable} antialiased`}>{children}</body>
+      <body className={`${satoshi.variable} ${spaceGrotesk.variable} antialiased`}>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

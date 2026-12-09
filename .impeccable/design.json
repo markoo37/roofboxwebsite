@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T14:14:39+00:00",
+  "title": "Design System: Napfény tetőbox",
+  "extensions": {
+    "colorMeta": {
+      "asphalt-ink": {
+        "role": "primary",
+        "displayName": "Asphalt Ink",
+        "canonical": "oklch(15.9% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "napfeny-amber": {
+        "role": "secondary",
+        "displayName": "Napfény Amber",
+        "canonical": "oklch(79.1% 0.136 68)",
+        "tonalRamp": [
+          "oklch(15% 0.034 68)",
+          "oklch(26% 0.060 68)",
+          "oklch(38% 0.086 68)",
+          "oklch(49% 0.112 68)",
+          "oklch(61% 0.135 68)",
+          "oklch(72% 0.109 68)",
+          "oklch(84% 0.083 68)",
+          "oklch(95% 0.057 68)"
+        ]
+      },
+      "forest-shadow": {
+        "role": "neutral",
+        "displayName": "Forest Shadow",
+        "canonical": "oklch(17.0% 0.008 119)",
+        "tonalRamp": [
+          "oklch(15% 0.002 119)",
+          "oklch(26% 0.004 119)",
+          "oklch(38% 0.005 119)",
+          "oklch(49% 0.007 119)",
+          "oklch(61% 0.008 119)",
+          "oklch(72% 0.007 119)",
+          "oklch(84% 0.005 119)",
+          "oklch(95% 0.003 119)"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "garage-concrete": {
+        "role": "neutral",
+        "displayName": "Garage Concrete",
+        "canonical": "oklch(96.4% 0.003 85)",
+        "tonalRamp": [
+          "oklch(15% 0.001 85)",
+          "oklch(26% 0.001 85)",
+          "oklch(38% 0.002 85)",
+          "oklch(49% 0.002 85)",
+          "oklch(61% 0.003 85)",
+          "oklch(72% 0.002 85)",
+          "oklch(84% 0.002 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "concrete-deep": {
+        "role": "neutral",
+        "displayName": "Concrete Deep",
+        "canonical": "oklch(94.3% 0.004 91)",
+        "tonalRamp": [
+          "oklch(15% 0.001 91)",
+          "oklch(26% 0.002 91)",
+          "oklch(38% 0.003 91)",
+          "oklch(49% 0.003 91)",
+          "oklch(61% 0.004 91)",
+          "oklch(72% 0.003 91)",
+          "oklch(84% 0.003 91)",
+          "oklch(95% 0.002 91)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(37.7% 0.015 260)",
+        "tonalRamp": [
+          "oklch(15% 0.004 260)",
+          "oklch(26% 0.007 260)",
+          "oklch(38% 0.010 260)",
+          "oklch(49% 0.012 260)",
+          "oklch(61% 0.015 260)",
+          "oklch(72% 0.012 260)",
+          "oklch(84% 0.009 260)",
+          "oklch(95% 0.006 260)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(48.8% 0.016 262)",
+        "tonalRamp": [
+          "oklch(15% 0.004 262)",
+          "oklch(26% 0.007 262)",
+          "oklch(38% 0.010 262)",
+          "oklch(49% 0.013 262)",
+          "oklch(61% 0.016 262)",
+          "oklch(72% 0.013 262)",
+          "oklch(84% 0.010 262)",
+          "oklch(95% 0.007 262)"
+        ]
+      },
+      "road-dust": {
+        "role": "neutral",
+        "displayName": "Road Dust",
+        "canonical": "oklch(61.5% 0.013 260)",
+        "tonalRamp": [
+          "oklch(15% 0.003 260)",
+          "oklch(26% 0.006 260)",
+          "oklch(38% 0.008 260)",
+          "oklch(49% 0.011 260)",
+          "oklch(61% 0.013 260)",
+          "oklch(72% 0.011 260)",
+          "oklch(84% 0.008 260)",
+          "oklch(95% 0.006 260)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(13, 13, 13, 0.1)",
+        "tonalRamp": [
+          "rgba(13,13,13,0.04)",
+          "rgba(13,13,13,0.06)",
+          "rgba(13,13,13,0.08)",
+          "rgba(13,13,13,0.1)",
+          "rgba(13,13,13,0.12)",
+          "rgba(13,13,13,0.16)",
+          "rgba(13,13,13,0.24)",
+          "rgba(13,13,13,0.32)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sentence-case section titles."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Intro paragraph set as a headline; second sentence in Road Dust."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card names, feature and bento titles; FAQ questions at a smaller clamp."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices and compared numbers, tabular figures."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero subline, max 30rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, taglines, answers (answers max 60ch)."
+      },
+      "kicker": {
+        "displayName": "Kicker",
+        "purpose": "Sentence-case line above a section title, Road Dust."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase spec/fact labels above a value only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "thumb-lift",
+        "value": "0 1px 2px rgba(13,13,13,0.08), 0 3px 10px rgba(13,13,13,0.06)",
+        "purpose": "Segmented-control thumb above its tray."
+      },
+      {
+        "name": "active-tab",
+        "value": "0 1px 2px rgba(15,23,42,0.08)",
+        "purpose": "Selected link in the nav tray."
+      },
+      {
+        "name": "floating-panel",
+        "value": "0 24px 48px -20px rgba(15,23,42,0.35)",
+        "purpose": "Mobile menu panel below the bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for state changes and press release."
+      },
+      {
+        "name": "thumb-slide",
+        "value": "320ms cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Segmented-control thumb; critically damped, retargets mid-flight."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) in 80ms",
+        "purpose": "Press feedback on every button, on pointer-down."
+      },
+      {
+        "name": "reveal",
+        "value": "y 20px→0 spring bounce 0 ~0.8s; opacity 0.5s ease-editorial",
+        "purpose": "Blocks fade up once on entering the viewport; 80–120ms stagger."
+      },
+      {
+        "name": "nav-material",
+        "value": "240ms ease-out",
+        "purpose": "Nav material/tone changes (clear → dark → light)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "hero-wide",
+        "value": "1100px and aspect-ratio ≥ 3/2"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action on light surfaces.",
+      "html": "<button class=\"ds-btn-solid\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Foglalás</button>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:600 15px/1 Satoshi,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out,box-shadow 180ms ease-out;background:#0d0d0d;color:#fff;}.ds-btn-solid:hover{background:#2a2a2a;}.ds-btn-solid:active{transform:scale(0.97);transition-duration:80ms;}.ds-btn-solid:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on light surfaces.",
+      "html": "<button class=\"ds-btn-ghost\">Részletek</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:600 15px/1 Satoshi,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out,box-shadow 180ms ease-out;background:#fff;color:#0d0d0d;box-shadow:inset 0 0 0 1px rgba(13,13,13,0.12);}.ds-btn-ghost:hover{box-shadow:inset 0 0 0 1px rgba(13,13,13,0.28);}.ds-btn-ghost:active{transform:scale(0.97);transition-duration:80ms;}.ds-btn-ghost:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px;}"
+    },
+    {
+      "name": "Light Button (on dark)",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Primary action on Asphalt Ink or Forest Shadow surfaces.",
+      "html": "<div class=\"ds-dark-wrap\"><button class=\"ds-btn-light\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Hívás most</button><button class=\"ds-btn-outline-light\">E-mail küldése</button></div>",
+      "css": ".ds-dark-wrap{display:flex;gap:10px;padding:24px;background:#0d0d0d;border-radius:24px;}.ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:600 15px/1 Satoshi,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out,box-shadow 180ms ease-out;background:#fff;color:#0d0d0d;}.ds-btn-light:hover{background:#eef1f5;}.ds-btn-outline-light{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:600 15px/1 Satoshi,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out,box-shadow 180ms ease-out;background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.24);}.ds-btn-outline-light:hover{background:rgba(255,255,255,0.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.4);}.ds-btn-light:active,.ds-btn-outline-light:active{transform:scale(0.97);transition-duration:80ms;}.ds-btn-light:focus-visible,.ds-btn-outline-light:focus-visible{outline:2px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-tray",
+      "description": "Period switch: a white thumb slides under the selected segment.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Bérleti időszak\"><span class=\"ds-seg-thumb\"></span><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"true\">Napi</button><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\">Heti</button><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\">Havi</button></div>",
+      "css": ".ds-seg{position:relative;display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:12px;background:#edece9;}.ds-seg-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(13,13,13,0.08),0 3px 10px rgba(13,13,13,0.06);transition:transform 320ms cubic-bezier(0.32,0.72,0,1);}.ds-seg:has(.ds-seg-btn:nth-of-type(2):hover) .ds-seg-thumb{transform:translateX(100%);}.ds-seg:has(.ds-seg-btn:nth-of-type(3):hover) .ds-seg-thumb{transform:translateX(200%);}.ds-seg-btn{position:relative;z-index:1;min-width:88px;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:none;font:600 14px/1 Satoshi,system-ui,sans-serif;color:#6b7079;cursor:pointer;}.ds-seg-btn[aria-checked=true],.ds-seg-btn:hover{color:#0d0d0d;}.ds-seg-btn:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px;}"
+    },
+    {
+      "name": "Model Card",
+      "kind": "card",
+      "refersTo": "card-concrete",
+      "description": "Garage Concrete product card with spec row, price figure and action pair.",
+      "html": "<article class=\"ds-model\"><div class=\"ds-model-media\"></div><div class=\"ds-model-body\"><p class=\"ds-model-fit\">Kombi, SUV, nagyobb családi autók</p><h3 class=\"ds-model-name\">Thule Motion XL</h3><p class=\"ds-model-tag\">A legtöbb családi utazáshoz: sílécek, bőröndök, babakocsi.</p><dl class=\"ds-model-specs\"><div><dt>Űrtartalom</dt><dd>500 L</dd></div><div><dt>Nyitás</dt><dd>Kétoldali</dd></div><div><dt>Terhelés</dt><dd>75 kg</dd></div></dl><p class=\"ds-model-price\"><span>4500 Ft</span> / nap</p><div class=\"ds-model-actions\"><button class=\"ds-m-ghost\">Részletek</button><button class=\"ds-m-solid\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Foglalás</button></div></div></article>",
+      "css": ".ds-model{width:340px;border-radius:24px;background:#f4f3f1;overflow:hidden;font-family:Satoshi,system-ui,sans-serif;}.ds-model-media{aspect-ratio:16/10;background:linear-gradient(180deg,#f4f3f1,#eae8e4);}.ds-model-body{padding:4px 24px 24px;}.ds-model-fit{margin:0;font-size:13px;font-weight:500;color:#80858d;}.ds-model-name{margin:6px 0 0;font:500 24px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-0.03em;color:#0d0d0d;}.ds-model-tag{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3d424a;}.ds-model-specs{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;padding:14px 0;border-block:1px solid rgba(13,13,13,0.08);}.ds-model-specs div+div{padding-left:14px;border-left:1px solid rgba(13,13,13,0.08);}.ds-model-specs dt{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#80858d;}.ds-model-specs dd{margin:4px 0 0;font:500 16px 'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#0d0d0d;}.ds-model-price{margin:20px 0 0;font-size:15px;color:#80858d;}.ds-model-price span{font:500 32px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-0.04em;color:#0d0d0d;}.ds-model-actions{display:flex;gap:8px;padding-top:24px;}.ds-m-ghost,.ds-m-solid{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:600 15px/1 Satoshi,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out,box-shadow 180ms ease-out;}.ds-m-ghost{background:#fff;color:#0d0d0d;box-shadow:inset 0 0 0 1px rgba(13,13,13,0.1);}.ds-m-solid{background:#0d0d0d;color:#fff;}.ds-m-ghost:active,.ds-m-solid:active{transform:scale(0.97);transition-duration:80ms;}"
+    },
+    {
+      "name": "Top Navigation (light material)",
+      "kind": "nav",
+      "description": "Fixed bar: wordmark, frosted link tray with active tab, ink action.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-brand\">Napfény tetőbox<sup>™</sup></span><nav class=\"ds-nav-tray\"><a href=\"#\" class=\"ds-nav-link\">Hogyan működik</a><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Modellek</a><a href=\"#\" class=\"ds-nav-link\">GYIK</a><a href=\"#\" class=\"ds-nav-link\">Kapcsolat</a></nav><a href=\"#\" class=\"ds-nav-cta\">Foglalás ↗</a></header>",
+      "css": ".ds-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 24px;background:rgba(245,247,250,0.8);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 -1px 0 rgba(15,23,42,0.08);color:#11161d;font-family:Satoshi,system-ui,sans-serif;}.ds-nav-brand{font:600 17px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-0.03em;}.ds-nav-brand sup{font-size:0.5em;}.ds-nav-tray{display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(15,23,42,0.05);}.ds-nav-link{padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;color:#1b2027;text-decoration:none;transition:background-color 180ms ease-out;}.ds-nav-link:hover{background:rgba(15,23,42,0.05);}.ds-nav-link[aria-current=page]{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,0.08);}.ds-nav-cta{justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#11161d;color:#fff;font-size:14px;font-weight:600;text-decoration:none;}.ds-nav-link:focus-visible,.ds-nav-cta:focus-visible{outline:2px solid currentColor;outline-offset:2px;}"
+    },
+    {
+      "name": "Facts Band",
+      "kind": "custom",
+      "refersTo": "facts-band",
+      "description": "Signature labelled-facts row on Forest Shadow under the hero.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Napi díj</dt><dd>3800 Ft-tól</dd></div><div><dt>Űrtartalom</dt><dd>420–530 liter</dd></div><div><dt>Felszerelés</dt><dd>Átvételkor segítünk</dd></div><div><dt>Átvétel</dt><dd>Szombaton is</dd></div></dl>",
+      "css": ".ds-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:22px 24px 28px;background:#0f100c;color:#fff;border-top:1px solid rgba(255,255,255,0.14);font-family:Satoshi,system-ui,sans-serif;}.ds-facts div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,0.14);}.ds-facts dt{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.6);}.ds-facts dd{margin:6px 0 0;font:500 18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-0.015em;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "description": "Hairline accordion row; + chip rotates into × and turns ink when open.",
+      "html": "<div class=\"ds-faq\"><button class=\"ds-faq-q\" aria-expanded=\"false\"><span>Van kaució?</span><span class=\"ds-faq-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></button></div>",
+      "css": ".ds-faq{width:520px;border-block:1px solid rgba(13,13,13,0.1);}.ds-faq-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border:0;background:none;text-align:left;font:500 20px/1.3 'Space Grotesk',system-ui,sans-serif;letter-spacing:-0.02em;color:#0d0d0d;cursor:pointer;}.ds-faq-icon{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#edece9;color:#0d0d0d;transition:transform 300ms cubic-bezier(0.22,1,0.36,1),background-color 200ms ease-out,color 200ms ease-out;}.ds-faq-q:hover .ds-faq-icon,.ds-faq-q:focus-visible .ds-faq-icon{transform:rotate(45deg);background:#0d0d0d;color:#fff;}.ds-faq-q:focus-visible{outline:2px solid #0d0d0d;outline-offset:4px;border-radius:8px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Packed Car",
+    "overview": "**Creative North Star: \"The Well-Packed Car\"**\n\nEverything has its place, and you can see it at a glance. The system treats a page the way a good packer treats a roof box: tidy compartments, nothing loose, the heavy things low and the things you need first on top. Facts (price, litres, opening side, load, pickup day) are laid out as labelled specs in hairline-divided rows, so a visitor can read the whole offer in seconds. Atmosphere comes from one large, dark landscape photograph at the top. Everything below it is calm, near-monochrome and practical.\n\nThe feel is practical premium: Asphalt Ink type on white and Garage Concrete surfaces, generous whitespace between sections and tight, orderly spacing within them. Components are calm and tactile: solid black or white fills, softly rounded rectangles, a small press-in on tap, no shadows at rest. Colour is used sparingly. Napfény Amber appears only on black surfaces, as a small warm signal.\n\nThe previous blue system is legacy and must not appear in new or restyled work. That means cobalt `#1e6bff` accents, uppercase blue eyebrows, uppercase section titles, blue glows and 4px corners.",
+    "keyCharacteristics": [
+      "One dark hero photograph, then quiet light sections.",
+      "Near-monochrome palette (Asphalt Ink, Paper White, Garage Concrete) with one warm accent used only on black.",
+      "Space Grotesk for anything read as a headline or a number; Satoshi for reading text.",
+      "Large, sentence-case titles with tight negative tracking; never uppercase titles.",
+      "Specs as labelled rows with hairline dividers (small uppercase label above a medium value).",
+      "Soft-rectangle buttons (10px), large-radius cards (24px), flat surfaces separated by tone, not shadow.",
+      "Motion is short, critically damped and interruptible; content fades up once as it enters."
+    ],
+    "rules": [
+      {
+        "name": "The Amber-Only-On-Black Rule",
+        "body": "Napfény Amber appears only on Asphalt Ink or Forest Shadow. On light surfaces, emphasis is ink and weight, never colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Cobalt Rule",
+        "body": "The legacy blue (`#1e6bff` and its tints, `--color-brand-accent*`) is retired. Any section being touched migrates off it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence-Case Titles Rule",
+        "body": "Titles are sentence case with negative tracking. Uppercase is reserved for tiny labels above a value.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers-Are-Display Rule",
+        "body": "Any figure a visitor compares (price, litres, kg) is set in Space Grotesk with tabular figures, so values align and don't jitter when they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Never-Cover-The-Subject Rule",
+        "body": "Text and components on photography sit in the photo's empty space. If a layout can't keep them clear, the photo and text stack instead.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Cards, buttons and sections carry no shadow at rest. A shadow means \"this floats above something\".",
+        "section": "elevation"
+      },
+      {
+        "name": "The Material-Matches-Ground Rule",
+        "body": "The nav's material follows what it sits on. It is clear over the hero top, dark frosted over the hero once scrolled, and light frosted over light sections. Never stack a light translucent surface on another light translucent surface.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Pills Rule",
+        "body": "Text buttons, trays and badges are soft rectangles, never fully rounded pills. Circles are for icon-only marks.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** start every new section from the shared head (Road Dust kicker, sentence-case headline at clamp(2.25rem, 4.6vw, 3.5rem), Graphite description on the right).",
+      "**Do** present comparable facts as labelled spec rows with hairlines and tabular Space Grotesk values.",
+      "**Do** keep text off the photo's subject; stack photo and text when the crop can't stay clear.",
+      "**Do** use 10px buttons, 8px inset items, 12px trays and 24px cards; keep nested corners concentric.",
+      "**Do** give every interactive element press feedback (scale 0.97) and a visible 2px focus ring; keep touch targets ≥44px.",
+      "**Do** derive prices, capacities and counts from `src/data/products.ts`, never hard-code them in copy."
+    ],
+    "donts": [
+      "**Don't** use the legacy blue: cobalt `#1e6bff`, blue eyebrows, blue glows or tinted blue card hovers.",
+      "**Don't** set section titles in uppercase, or use uppercase anywhere except tiny labels above a value.",
+      "**Don't** use fully rounded pill buttons, trays or badges.",
+      "**Don't** put Napfény Amber on white or Garage Concrete.",
+      "**Don't** add drop shadows to cards or buttons at rest.",
+      "**Don't** place components over the bridge-and-car subject of the hero photograph."
+    ]
+  }
+}

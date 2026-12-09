@@ -1,64 +1,97 @@
 "use client";
 
-import { ArrowUpRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import Image from "next/image";
 import type { Product } from "@/data/products";
 import { contact, formatPrice } from "@/data/products";
 
+export type RentalPeriod = keyof Product["pricing"];
+
+export const rentalPeriods: { key: RentalPeriod; label: string; unit: string; days: number }[] = [
+  { key: "daily", label: "Napi", unit: "nap", days: 1 },
+  { key: "weekly", label: "Heti", unit: "hét", days: 7 },
+  { key: "monthly", label: "Havi", unit: "hónap", days: 30 },
+];
+
 type ProductCardProps = {
   product: Product;
+  period: RentalPeriod;
   onShowDetails: (product: Product) => void;
 };
 
-export function ProductCard({ product, onShowDetails }: ProductCardProps) {
+/** For longer rentals: what the same days would cost at the daily rate, and the saving. */
+function priceSaving(product: Product, period: RentalPeriod) {
+  const { days } = rentalPeriods.find((p) => p.key === period)!;
+  if (days === 1) return null;
+  const atDaily = product.pricing.daily * days;
+  const percent = Math.round((1 - product.pricing[period] / atDaily) * 100);
+  return percent > 0 ? { atDaily, percent } : null;
+}
+
+export function ProductCard({ product, period, onShowDetails }: ProductCardProps) {
+  const { unit } = rentalPeriods.find((p) => p.key === period)!;
+  const saving = priceSaving(product, period);
+
   return (
-    <article
-      id={`product-${product.id}`}
-      className="product-card scroll-mt-28 flex h-full flex-col overflow-hidden rounded-md"
-    >
-      <div className="product-card-media relative aspect-[16/10]">
-        {product.popular ? (
-          <span className="absolute left-3 top-3 z-10 rounded-xs bg-brand-badge px-2.5 py-1 text-[10px] font-medium tracking-[0.04em] text-brand-badge-foreground">
-            Legnépszerűbb
-          </span>
-        ) : null}
+    <article id={`product-${product.id}`} className="fj-model scroll-mt-28">
+      <div className="fj-model-media">
+        {product.popular ? <span className="fj-model-badge">Legnépszerűbb</span> : null}
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className="object-contain p-5"
-          sizes="(max-width: 1024px) 100vw, 33vw"
+          className="fj-model-img"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 45vw, 100vw"
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="font-subtext text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent">
-          {product.brand}
-        </p>
-        <h3 className="font-display mt-1.5 text-lg font-semibold tracking-[-0.02em] text-brand-dark">
-          {product.name}
-        </h3>
-        <p className="font-subtext mt-1.5 line-clamp-2 text-sm leading-relaxed text-brand-muted">
-          {product.tagline}
-        </p>
+      <div className="fj-model-body">
+        {product.specs?.recommended ? (
+          <p className="fj-model-fit">{product.specs.recommended}</p>
+        ) : null}
+        <h3 className="fj-model-name">{product.name}</h3>
+        <p className="fj-model-tagline">{product.tagline}</p>
 
-        <div className="mt-4 flex items-baseline gap-1.5">
-          <span className="font-display text-2xl font-semibold tracking-[-0.03em] text-brand-dark">
-            {formatPrice(product.pricing.daily)}
-          </span>
-          <span className="text-sm text-brand-muted">/ nap</span>
+        <dl className="fj-model-specs">
+          <div className="fj-model-spec">
+            <dt>Űrtartalom</dt>
+            <dd>{product.capacity} L</dd>
+          </div>
+          <div className="fj-model-spec">
+            <dt>Nyitás</dt>
+            <dd>{product.opening}</dd>
+          </div>
+          <div className="fj-model-spec">
+            <dt>Terhelés</dt>
+            <dd>{product.maxLoad} kg</dd>
+          </div>
+        </dl>
+
+        {/* Keyed on period: each switch remounts the figures so they roll in */}
+        <div key={period} className="fj-model-price">
+          <p className="fj-model-price-row">
+            {saving ? (
+              <s className="fj-model-was">
+                <span className="sr-only">Napi díjjal számolva </span>
+                {formatPrice(saving.atDaily)}
+              </s>
+            ) : null}
+            <span className="fj-model-amount">{formatPrice(product.pricing[period])}</span>
+            <span className="fj-model-unit">/ {unit}</span>
+            {saving ? <span className="fj-model-sale">−{saving.percent}%</span> : null}
+          </p>
+          <p className="fj-model-note">Rögzítőkészlettel együtt</p>
         </div>
 
-        <div className="mt-auto flex gap-2.5 pt-5">
+        <div className="fj-model-actions">
           <button
             type="button"
             onClick={() => onShowDetails(product)}
-            className="product-card-details-btn"
+            className="fj-model-btn fj-model-btn-ghost"
           >
             Részletek
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
           </button>
-          <a href={contact.phoneHref} className="product-card-book-btn">
+          <a href={contact.phoneHref} className="fj-model-btn fj-model-btn-solid">
             <Phone className="h-4 w-4" aria-hidden />
             Foglalás
           </a>

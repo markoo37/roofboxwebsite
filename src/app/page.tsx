@@ -19,9 +19,9 @@ export default async function Home({
       <Nav />
       <main>
         <Hero />
+        <ProductGrid />
         {Intro && <Intro />}
         <HowItWorks />
-        <ProductGrid />
         <FeaturedModel />
         <Testimonials />
         <FAQ />

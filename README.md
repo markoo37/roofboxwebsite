@@ -1,5 +1,7 @@
 # Roof Box Rental – Projekt dokumentáció
 
+fal / Kling image-to-video API setup and local commands: [integration guide](./docs/11-fal-video.md).
+
 ## Áttekintés
 
 Ez a repository egy **modern, prémium megjelenésű landing page** tervezését és fejlesztését tartalmazza egy kisebb tetőbox-bérbeadó vállalkozás számára.

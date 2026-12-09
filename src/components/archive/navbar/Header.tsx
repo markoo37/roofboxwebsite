@@ -26,7 +26,7 @@ export function Header() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      {/* One continuous navbar — same bar from hero, only compact after leaving hero */}
+      {/* One continuous navbar - same bar from hero, only compact after leaving hero */}
       <div
         data-sticky-nav
         data-past-hero={pastHero ? "true" : "false"}

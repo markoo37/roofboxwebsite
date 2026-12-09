@@ -31,6 +31,9 @@ yarn-error.log*
 # env files
 .env*
 
+# Local fal queue receipts
+/.fal/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

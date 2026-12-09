@@ -1,0 +1,6 @@
+{
+  "start_image_url": "https://storage.googleapis.com/falserverless/example_inputs/kling-v3/pro-i2v/start_image.png",
+  "prompt": "The camera slowly moves around the craftsman as he gently turns the bowl in his hands. Natural, subtle movement and warm light.",
+  "duration": "5",
+  "generate_audio": false
+}

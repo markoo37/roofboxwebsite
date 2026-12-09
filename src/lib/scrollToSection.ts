@@ -1,3 +1,5 @@
+import { getLenis } from "./smoothScroll";
+
 const SCROLL_DURATION_MS = 380;
 /** Compact sticky shell once past the hero (bar + top padding). */
 const COMPACT_NAV_OFFSET = 108;
@@ -9,7 +11,7 @@ function easeOutCubic(t: number): number {
 
 /**
  * Offset for anchoring sections under the sticky navbar.
- * Non-hero sections always sit under the compact bar — never use the tall
+ * Non-hero sections always sit under the compact bar - never use the tall
  * in-hero navbar height, or scroll targets can land back in hero territory
  * and re-expand the bar.
  */
@@ -33,6 +35,20 @@ export function scrollToSection(hash: string) {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+
+  // With Lenis running, let it glide so wheel smoothing and jumps share one motion
+  const lenis = getLenis();
+  if (lenis) {
+    if (id === "fooldal") {
+      lenis.scrollTo(0, { duration: 0.9 });
+      return;
+    }
+    const el = document.querySelector<HTMLElement>(`#${id}`);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - getHeaderOffset(id);
+    lenis.scrollTo(Math.max(top, 130), { duration: 0.9 });
+    return;
+  }
 
   // Főoldal always goes to the absolute top of the page
   if (id === "fooldal") {

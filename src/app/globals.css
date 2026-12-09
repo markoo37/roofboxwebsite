@@ -4129,3 +4129,107 @@ html.lenis body {
     object-position: 50% 70%;
   }
 }
+
+/* ---- Hero film: larger canvas, cinematic finish, controls ----------- */
+.fj-film {
+  position: absolute;
+  inset: 0;
+}
+
+.fj-hero-media {
+  margin-inline: clamp(0.75rem, 2vw, 1.5rem);
+  border-radius: 1rem;
+  isolation: isolate;
+}
+
+@media (min-width: 1100px) {
+  .fj-hero-media {
+    height: clamp(26rem, 72svh, 52rem);
+  }
+}
+
+.fj-hero-video {
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fj-hero-video[data-clip="road"] {
+  object-position: 50% 60%;
+}
+
+.fj-film-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10, 11, 9, 0.55), transparent 32%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(10, 11, 9, 0.25));
+}
+
+.fj-film-controls {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 2rem);
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 2;
+}
+
+.fj-film-progress {
+  flex: 1;
+  display: flex;
+  gap: 0.375rem;
+  max-width: 14rem;
+}
+
+.fj-film-seg {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.fj-film-seg-fill {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transition: transform 250ms linear;
+}
+
+.fj-film-toggle {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 150ms ease;
+}
+
+.fj-film-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.fj-film-toggle:active {
+  transform: scale(0.94);
+}
+
+.fj-film-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fj-hero-video {
+    transition: none;
+  }
+}

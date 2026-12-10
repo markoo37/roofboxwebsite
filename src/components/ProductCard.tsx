@@ -20,7 +20,7 @@ type ProductCardProps = {
 };
 
 /** For longer rentals: what the same days would cost at the daily rate, and the saving. */
-function priceSaving(product: Product, period: RentalPeriod) {
+export function priceSaving(product: Product, period: RentalPeriod) {
   const { days } = rentalPeriods.find((p) => p.key === period)!;
   if (days === 1) return null;
   const atDaily = product.pricing.daily * days;

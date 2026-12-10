@@ -93,6 +93,7 @@ export function HeroVideo({ className }: { className?: string }) {
         </video>
       ))}
 
+      <div className="fj-film-grain" aria-hidden />
       <div className="fj-film-vignette" aria-hidden />
 
       {!reduced && (

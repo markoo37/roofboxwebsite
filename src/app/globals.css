@@ -3167,6 +3167,25 @@ h6 {
   color: #0d0d0d;
 }
 
+/* Sale chip on the longer periods: the saving is the reason to switch */
+.fj-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+}
+
+.fj-seg-sale {
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-badge);
+  background: #0d0d0d;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
 .fj-seg-btn:focus-visible {
   outline: 2px solid #0d0d0d;
   outline-offset: 2px;
@@ -4134,6 +4153,7 @@ html.lenis body {
 .fj-film {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 
 .fj-hero-media {
@@ -4154,6 +4174,45 @@ html.lenis body {
 
 .fj-hero-video[data-clip="road"] {
   object-position: 50% 60%;
+}
+
+/* Fjord car sits in the lower third of the frame: crop from below so the
+   car and the wet road stay in view in the wide band */
+.fj-hero-video[data-clip="v2"] {
+  object-position: 50% 75%;
+}
+
+/* Film grain: a tiled SVG noise layer over the footage. It jitters in
+   whole steps (like projected grain, not a smooth slide), moves only by
+   transform so it stays on the compositor, and blends with overlay so it
+   adds texture without greying the picture. */
+.fj-film-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+  animation: fj-grain 0.9s steps(1) infinite;
+  will-change: transform;
+}
+
+@keyframes fj-grain {
+  0% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-4%, 3%, 0); }
+  25% { transform: translate3d(3%, -5%, 0); }
+  37% { transform: translate3d(-6%, -2%, 0); }
+  50% { transform: translate3d(5%, 4%, 0); }
+  62% { transform: translate3d(-2%, 6%, 0); }
+  75% { transform: translate3d(6%, -3%, 0); }
+  87% { transform: translate3d(-5%, -6%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fj-film-grain {
+    animation: none;
+  }
 }
 
 .fj-film-vignette {

@@ -2,9 +2,17 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ModelDetailsDialog } from "@/components/ModelDetailsDialog";
-import { ProductCard, rentalPeriods, type RentalPeriod } from "@/components/ProductCard";
+import { ProductCard, priceSaving, rentalPeriods, type RentalPeriod } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { products, type Product } from "@/data/products";
+
+/** Biggest saving any model gets on each period, shown on its tab */
+const maxSaving = Object.fromEntries(
+  rentalPeriods.map((p) => [
+    p.key,
+    Math.max(0, ...products.map((product) => priceSaving(product, p.key)?.percent ?? 0)),
+  ]),
+) as Record<RentalPeriod, number>;
 
 /**
  * Segmented control for the rental period. The white thumb slides under
@@ -52,6 +60,11 @@ function PeriodSwitch({
           onClick={() => onChange(period.key)}
         >
           {period.label}
+          {maxSaving[period.key] > 0 ? (
+            <span className="fj-seg-sale">
+              <span className="sr-only">, akár </span>−{maxSaving[period.key]}%
+            </span>
+          ) : null}
         </button>
       ))}
     </div>

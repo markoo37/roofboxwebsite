@@ -49,8 +49,6 @@
   --color-brand-border: rgba(15, 23, 42, 0.08);
   --color-brand-badge: #e8f0fe;
   --color-brand-badge-foreground: #1554d4;
-  --color-brand-step-number: rgba(15, 23, 42, 0.12);
-  --color-brand-connector: color-mix(in srgb, var(--color-brand-accent) 55%, transparent);
 
   --font-sans: var(--font-satoshi);
   --font-display: var(--font-space-grotesk);
@@ -117,7 +115,8 @@ h6 {
   box-shadow: 0 14px 40px rgba(15, 20, 25, 0.11);
 }
 
-/* Model details dialog */
+/* Model details dialog: a model card opened up. Concrete media side,
+   white content side, ink actions; facts as hairline spec rows. */
 .model-dialog-root {
   position: fixed;
   inset: 0;
@@ -125,339 +124,322 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 0.75rem;
 }
 
 .model-dialog-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 15, 18, 0.58);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  animation: model-dialog-fade 200ms var(--ease-out-editorial);
+  background: rgba(15, 16, 12, 0.6);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
 }
 
 .model-dialog-panel {
   position: relative;
   z-index: 1;
-  width: min(920px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
+  width: min(60rem, 100%);
+  max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
-  border-radius: var(--radius-panel);
-  border: 1px solid rgba(17, 27, 33, 0.08);
-  background: #ffffff;
-  box-shadow: 0 30px 90px rgba(10, 15, 18, 0.24);
+  overscroll-behavior: contain;
+  border-radius: 1.5rem;
+  background: #fff;
+  /* Floating panel: it genuinely sits above the page */
+  box-shadow: 0 32px 64px -24px rgba(15, 16, 12, 0.45);
   outline: none;
-  animation: model-dialog-rise 260ms var(--ease-out-editorial);
 }
 
 @media (min-width: 640px) {
   .model-dialog-root {
-    padding: 24px;
+    padding: 1.5rem;
   }
 
   .model-dialog-panel {
-    width: min(920px, calc(100vw - 48px));
-    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 3rem);
   }
 }
 
 .model-dialog-close {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
+  top: 1rem;
+  right: 1rem;
   z-index: 2;
   display: inline-flex;
-  height: 2.75rem;
   width: 2.75rem;
+  height: 2.75rem;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-control);
-  border: 1px solid rgba(17, 27, 33, 0.08);
-  background: rgba(243, 240, 234, 0.92);
-  color: var(--color-brand-dark);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  border-radius: var(--radius-button-inset);
+  background: #edece9;
+  color: #0d0d0d;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--ease-out-editorial),
+    background-color 180ms ease-out;
 }
 
-.model-dialog-close:hover {
-  background: #ebe6de;
-  border-color: rgba(17, 27, 33, 0.14);
+.model-dialog-close:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 .model-dialog-close:focus-visible {
-  outline: 2px solid var(--color-brand-accent);
+  outline: 2px solid #0d0d0d;
   outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .model-dialog-close:hover {
+    background: #e2e1dd;
+  }
 }
 
 .model-dialog-grid {
   display: grid;
-  gap: 0;
 }
 
 @media (min-width: 900px) {
   .model-dialog-grid {
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-    min-height: 28rem;
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
   }
 }
 
 .model-dialog-media {
   position: relative;
-  min-height: 14rem;
-  background: #f3f0ea;
+  aspect-ratio: 16 / 10;
+  background: #f4f3f1;
 }
 
 @media (min-width: 900px) {
   .model-dialog-media {
+    aspect-ratio: auto;
     min-height: 100%;
-    border-radius: var(--radius-panel) 0 0 var(--radius-panel);
   }
+}
+
+/* Same treatment as the cards: white margins melt into the concrete */
+.model-dialog-img {
+  object-fit: contain;
+  padding: 1.5rem 2rem;
+  mix-blend-mode: multiply;
 }
 
 .model-dialog-content {
   display: flex;
   flex-direction: column;
-  padding: 1.35rem 1.25rem 1.5rem;
+  padding: 1.5rem 1.25rem 1.25rem;
 }
 
 @media (min-width: 640px) {
   .model-dialog-content {
-    padding: 1.75rem 1.75rem 1.85rem;
+    padding: 2rem 2rem 1.75rem;
   }
 }
 
 @media (min-width: 900px) {
   .model-dialog-content {
-    padding: 2rem 2rem 1.85rem;
+    padding: 2.5rem 2.5rem 2rem;
   }
 }
 
+.model-dialog-kicker {
+  padding-right: 3.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #80858d;
+}
+
+.model-dialog-title {
+  margin-top: 0.375rem;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: #0d0d0d;
+}
+
+.model-dialog-tagline {
+  margin-top: 0.625rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: #3d424a;
+}
+
+/* Rates: the facts-band pattern, three columns between hairlines */
 .model-dialog-rates {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  border-radius: var(--radius-control);
-  background: #f5f7fa;
-  padding: 0.85rem;
+  margin-top: 1.75rem;
+  padding-block: 1rem;
+  border-block: 1px solid rgba(13, 13, 13, 0.1);
 }
 
+.model-dialog-rate + .model-dialog-rate {
+  padding-left: 1rem;
+  border-left: 1px solid rgba(13, 13, 13, 0.1);
+}
+
+.model-dialog-rate dt,
+.model-dialog-spec dt,
+.model-dialog-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #80858d;
+}
+
+.model-dialog-rate dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.model-dialog-rate-amount {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #0d0d0d;
+}
+
+.model-dialog-rate-sale {
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-badge);
+  background: #0d0d0d;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.model-dialog-note {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: #5b6069;
+}
+
+.model-dialog-note strong {
+  font-weight: 600;
+  color: #0d0d0d;
+}
+
+.model-dialog-label {
+  margin-top: 2rem;
+}
+
+/* Specs: labelled rows, two columns, a hairline above each row */
 .model-dialog-specs {
   display: grid;
-  gap: 0.7rem 1.25rem;
-  margin-top: 1.35rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(17, 27, 33, 0.08);
+  column-gap: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 @media (min-width: 480px) {
   .model-dialog-specs {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.model-dialog-specs > div {
+.model-dialog-spec {
+  padding-block: 0.875rem;
+  border-bottom: 1px solid rgba(13, 13, 13, 0.1);
+}
+
+.model-dialog-spec dd {
+  margin-top: 0.3125rem;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: #0d0d0d;
+}
+
+.model-dialog-includes {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.model-dialog-specs dt {
-  font-size: 0.75rem;
-  color: var(--color-brand-muted);
-}
-
-.model-dialog-specs dd {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-brand-dark);
-}
-
-.model-dialog-cta {
-  display: inline-flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.5rem;
-  border-radius: var(--radius-control);
-  background: var(--color-brand-accent);
-  padding: 0.9rem 1.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-brand-accent-foreground);
-  box-shadow: 0 8px 22px var(--color-accent-shadow);
-  transition: background-color 180ms ease, box-shadow 180ms ease;
+  margin-top: 0.875rem;
 }
 
-.model-dialog-cta:hover {
-  background: var(--color-brand-accent-hover);
-  box-shadow: 0 10px 26px var(--color-accent-shadow);
+.model-dialog-includes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2.25rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-button-inset);
+  background: #f4f3f1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0d0d0d;
 }
 
-.model-dialog-cta:focus-visible {
-  outline: 2px solid var(--color-brand-accent);
-  outline-offset: 3px;
+/* The action stays reachable while the specs scroll on short screens */
+.model-dialog-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  margin-top: auto;
+  padding-top: 2rem;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 1.25rem);
 }
 
-@keyframes model-dialog-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.model-dialog-actions .fj-model-btn {
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes model-dialog-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* Enter and exit are the same motion in reverse: rise and settle in,
+   sink and fade out. Transitions, not keyframes, so closing mid-open
+   (or reopening mid-close) retargets from where it is. The exit is a
+   touch quicker: the system is responding, the user isn't watching. */
+.model-dialog-backdrop {
+  transition: opacity 320ms var(--ease-out-editorial);
+}
+
+.model-dialog-panel {
+  transition:
+    opacity 320ms var(--ease-out-editorial),
+    transform 320ms var(--ease-out-editorial);
+}
+
+.model-dialog-root[data-state="closed"] {
+  pointer-events: none;
+}
+
+/* On exit the fade uses a plain ease: with the strong ease-out the panel
+   would be gone in ~80ms, before the sink is visible */
+.model-dialog-root[data-state="closed"] .model-dialog-backdrop {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.model-dialog-root[data-state="closed"] .model-dialog-panel {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 240ms ease,
+    transform 240ms var(--ease-out-editorial);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .model-dialog-backdrop,
-  .model-dialog-panel {
-    animation: none;
-  }
-}
-
-/* How it works - warm surface + elevated cards */
-.how-section {
-  position: relative;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    var(--color-brand-section-warm);
-}
-
-.how-section::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: rgba(15, 23, 42, 0.05);
-  pointer-events: none;
-}
-
-.how-card {
-  position: relative;
-  height: 100%;
-  border-radius: var(--radius-card);
-  border: 1px solid rgba(17, 27, 33, 0.08);
-  background: linear-gradient(180deg, #ffffff 0%, #fcfbf9 100%);
-  padding: 1.75rem;
-  box-shadow:
-    0 18px 55px rgba(17, 27, 33, 0.1),
-    0 3px 12px rgba(17, 27, 33, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  transition:
-    box-shadow 280ms var(--ease-out-editorial),
-    border-color 280ms var(--ease-out-editorial);
-}
-
-/* Soft brand-blue light pool behind the card - does not move layout */
-.how-card::before {
-  content: "";
-  position: absolute;
-  inset: -18px -14px;
-  z-index: -1;
-  border-radius: 14px;
-  background: radial-gradient(
-    ellipse 72% 68% at 50% 42%,
-    color-mix(in srgb, var(--color-brand-accent) 34%, transparent) 0%,
-    color-mix(in srgb, var(--color-brand-accent) 14%, transparent) 42%,
-    transparent 72%
-  );
-  opacity: 0;
-  filter: blur(22px);
-  transform: translateZ(0);
-  pointer-events: none;
-  transition: opacity 280ms var(--ease-out-editorial);
-}
-
-@media (min-width: 640px) {
-  .how-card {
-    padding: 2rem;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .how-card:hover {
-    border-color: color-mix(in srgb, var(--color-brand-accent) 28%, rgba(17, 27, 33, 0.1));
-    box-shadow:
-      0 20px 50px rgba(17, 27, 33, 0.1),
-      0 4px 14px rgba(17, 27, 33, 0.04),
-      0 0 0 1px color-mix(in srgb, var(--color-brand-accent) 16%, transparent),
-      0 12px 40px color-mix(in srgb, var(--color-brand-accent) 14%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  .how-card:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 767px) {
-  .how-card {
-    box-shadow:
-      0 10px 28px rgba(17, 27, 33, 0.08),
-      0 2px 8px rgba(17, 27, 33, 0.03),
-      inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  }
-}
-
-.how-icon {
-  display: inline-flex;
-  height: 2.75rem;
-  width: 2.75rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-control);
-  border: 1px solid color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
-  background: var(--color-brand-accent-soft);
-  color: var(--color-brand-accent);
-}
-
-.how-step-number {
-  font-variant-numeric: tabular-nums;
-  color: var(--color-brand-step-number);
-}
-
-.how-mobile-rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding-block: 0.15rem;
-}
-
-.how-mobile-rail-line {
-  width: 1px;
-  height: 1.35rem;
-  background: color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
-}
-
-.how-mobile-rail-dot {
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-brand-accent) 55%, transparent);
-}
-
-@media (min-width: 768px) {
-  .how-mobile-rail {
-    display: none;
+  .model-dialog-root[data-state="closed"] .model-dialog-panel {
+    transform: none;
   }
 }
 
@@ -1524,11 +1506,6 @@ h6 {
   }
 
   .nav-link {
-    transition: none;
-  }
-
-  .how-card,
-  .how-card::before {
     transition: none;
   }
 
@@ -2781,301 +2758,6 @@ h6 {
   }
 }
 
-/* Intro: statement + staggered features over a watermark word */
-.fj-intro {
-  position: relative;
-  overflow: hidden;
-  background: #fff;
-  padding-block: clamp(5rem, 9vw, 7.5rem) clamp(7rem, 16vw, 13rem);
-}
-
-.fj-statement-row {
-  display: grid;
-  gap: 1.5rem;
-}
-
-@media (min-width: 900px) {
-  .fj-statement-row {
-    grid-template-columns: 1fr 2.4fr;
-  }
-}
-
-.fj-dot {
-  display: inline-flex;
-  width: 2.5rem;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: #0d0d0d;
-  color: var(--color-sunset);
-}
-
-.fj-statement {
-  max-width: 30ch;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  font-size: clamp(1.75rem, 3.5vw, 2.875rem);
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.035em;
-  color: #0d0d0d;
-}
-
-.fj-statement-muted {
-  color: #80858d;
-}
-
-.fj-features {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 2.5rem;
-  margin-top: clamp(3.5rem, 7vw, 5.5rem);
-}
-
-@media (min-width: 900px) {
-  .fj-features {
-    grid-template-columns: 1fr 1fr 1fr;
-    column-gap: 2rem;
-  }
-
-  .fj-feature:nth-child(1) {
-    grid-column: 2;
-  }
-
-  .fj-feature:nth-child(2) {
-    grid-column: 3;
-    margin-top: 6rem;
-  }
-}
-
-.fj-feature {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-
-.fj-feature-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: 3.25rem;
-  height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.875rem;
-  background: #0d0d0d;
-  color: var(--color-sunset);
-}
-
-.fj-feature-title {
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: #0d0d0d;
-}
-
-.fj-feature-text {
-  max-width: 30ch;
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #3d424a;
-}
-
-.fj-watermark {
-  position: absolute;
-  left: 50%;
-  bottom: -0.18em;
-  transform: translateX(-42%);
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  font-size: clamp(8rem, 27vw, 24rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  color: rgba(15, 23, 42, 0.04);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Bento */
-.fj-bento {
-  background: #fff;
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 9vw, 7rem);
-}
-
-.fj-bento-title {
-  max-width: 13ch;
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  color: #0d0d0d;
-}
-
-.fj-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 2rem;
-  padding: 1rem 1.625rem;
-  border-radius: var(--radius-button);
-  background: #0d0d0d;
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: transform 160ms ease-out;
-}
-
-.fj-pill-btn:active {
-  transform: scale(0.97);
-}
-
-.fj-pill-btn:focus-visible,
-.fj-card:focus-visible {
-  outline: 2px solid var(--color-sunset);
-  outline-offset: 3px;
-}
-
-.fj-cards {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2.5rem;
-}
-
-@media (min-width: 768px) {
-  .fj-cards {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: end;
-    margin-top: 1rem;
-  }
-}
-
-.fj-card {
-  position: relative;
-  display: flex;
-  min-height: 12rem;
-  flex-direction: column;
-  padding: 1.375rem 1.5rem;
-  border-radius: 1.25rem;
-  background: #edece9;
-  color: #0d0d0d;
-}
-
-@media (min-width: 768px) {
-  .fj-card {
-    min-height: 13rem;
-  }
-}
-
-.fj-card-title {
-  max-width: 16ch;
-  text-wrap: balance;
-  padding-right: 3rem;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-.fj-card-arrow {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  display: inline-flex;
-  width: 2.5rem;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: #0d0d0d;
-  color: #fff;
-  transition: transform 220ms var(--ease-out-editorial);
-}
-
-.fj-card-dark {
-  background:
-    repeating-linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.035) 0 2px,
-      transparent 2px 14px
-    ),
-    #111;
-  color: var(--color-sunset);
-}
-
-@media (min-width: 768px) {
-  .fj-card-dark {
-    min-height: 20rem;
-  }
-}
-
-.fj-card-dark .fj-card-arrow {
-  background: var(--color-sunset);
-  color: #111;
-}
-
-.fj-card-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  margin-top: auto;
-  padding-top: 3rem;
-  color: #fff;
-}
-
-.fj-card-stat-value {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  font-size: clamp(3rem, 5.5vw, 4.5rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.fj-card-stat-label {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .fj-nav-link:hover:not([aria-current="page"]) {
-    background: rgba(255, 255, 255, 0.5);
-  }
-
-  .fj-card:hover .fj-card-arrow {
-    transform: rotate(45deg);
-  }
-}
-
-.fj-photo {
-  position: relative;
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: #d9d6d0;
-}
-
-@media (min-width: 768px) {
-  .fj-photo {
-    aspect-ratio: 16 / 8;
-  }
-}
-
-.fj-photo-img {
-  object-fit: cover;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fj-card:hover .fj-card-arrow,
-  .fj-pill-btn:active {
-    transform: none;
-  }
-}
-
 /* ------------------------------------------------------------------ */
 /* Models (fj): warm cards, period switch, specs row, pill actions.    */
 /* ------------------------------------------------------------------ */
@@ -3115,6 +2797,499 @@ h6 {
 }
 
 .fj-desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: #3d424a;
+}
+
+/* ---- Featured model: one ink card, the page's emphasis surface ------ */
+.fj-feat {
+  background: #fff;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+/* Ink card. A faint bright top edge reads as light catching the surface;
+   one soft shadow, because this card genuinely sits above the page. */
+.fj-feat-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1.5rem;
+  background: #0d0d0d;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 64px -32px rgba(13, 13, 13, 0.45);
+}
+
+@media (min-width: 1024px) {
+  .fj-feat-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: stretch;
+  }
+}
+
+/* Inset concrete panel: corners concentric with the card
+   (24px outer − 12px padding = 12px inner) */
+.fj-feat-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #f4f3f1;
+}
+
+@media (min-width: 1024px) {
+  .fj-feat-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+/* Same treatment as the cards: the white margins melt into the concrete */
+.fj-feat-img {
+  object-fit: contain;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  mix-blend-mode: multiply;
+}
+
+.fj-feat-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.75rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .fj-feat-body {
+    padding: 2rem 1.75rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fj-feat-body {
+    padding: 2.5rem 2.5rem 2.25rem 2rem;
+  }
+}
+
+/* The amber spark: only ever on black */
+.fj-feat-flag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.4375rem 0.75rem;
+  border-radius: var(--radius-badge);
+  background: rgba(244, 169, 80, 0.14);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #f4a950;
+}
+
+.fj-feat-kicker {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.fj-feat-title {
+  margin-top: 0.5rem;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.fj-feat-tagline {
+  margin-top: 0.875rem;
+  max-width: 32rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fj-feat-list {
+  margin-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fj-feat-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.fj-feat-check {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-badge);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4a950;
+}
+
+/* Rates: the spec-row pattern, three columns between white hairlines */
+.fj-feat-rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.fj-feat-rate + .fj-feat-rate {
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fj-feat-rate dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.fj-feat-rate dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.fj-feat-rate-amount {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Phones: three prices don't fit across, so each becomes a row,
+   label left, figure right */
+@media (max-width: 479px) {
+  .fj-feat-rates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fj-feat-rate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .fj-feat-rate + .fj-feat-rate {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fj-feat-rate dd {
+    flex-direction: row-reverse;
+    margin-top: 0;
+  }
+}
+
+/* Inverted sale chip on ink */
+.fj-feat-rate-sale {
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-badge);
+  background: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #0d0d0d;
+}
+
+.fj-feat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.fj-feat-actions .fj-model-btn {
+  flex: 1 1 auto;
+  padding-inline: 1.375rem;
+}
+
+@media (min-width: 640px) {
+  .fj-feat-actions .fj-model-btn {
+    flex: none;
+  }
+}
+
+/* Light / outline-light: the button pair for dark surfaces */
+.fj-feat-btn-light {
+  background: #fff;
+  color: #0d0d0d;
+}
+
+.fj-feat-btn-outline {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+.fj-feat-actions .fj-model-btn:focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fj-feat-btn-light:hover {
+    background: #edece9;
+  }
+
+  .fj-feat-btn-outline:hover {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* ---- How it works: the shared head, then three numbered concrete cards */
+.fj-how {
+  /* Concrete ground, white cards: the steps lift off the section by tone */
+  background: #f4f3f1;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+.fj-how-title {
+  max-width: 14ch;
+}
+
+/* The steps start with a call, so the head carries the number to call */
+.fj-how-call {
+  flex: none;
+  margin-top: 1.25rem;
+  padding-inline: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fj-how-steps {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .fj-how-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fj-how-step {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Same hover as the model cards: a plain ink edge, nothing moves */
+  .fj-how-step:hover {
+    box-shadow: inset 0 0 0 1.5px #0d0d0d;
+  }
+}
+
+@media (min-width: 640px) {
+  .fj-how-step {
+    padding: 1.75rem;
+  }
+}
+
+.fj-how-step-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(13, 13, 13, 0.1);
+}
+
+.fj-how-num {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fj-how-num-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #80858d;
+}
+
+.fj-how-num-value {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #0d0d0d;
+}
+
+/* Ink chip, amber icon: amber only ever sits on black */
+.fj-how-icon {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button-inset);
+  background: #0d0d0d;
+  color: #f4a950;
+}
+
+/* Progress: an ink rule drawn over each card's divider. Its resting state
+   is drawn, so browsers without scroll timelines show the finished line. */
+.fj-how-step-top::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: #0d0d0d;
+  transform-origin: 0 50%;
+}
+
+/* ---- Steps play in order as the list scrolls through the viewport ----
+   The divider in card 1 draws left to right, and when it lands, that
+   step's chip and number switch on; then card 2, then card 3, so the
+   three dividers read as one line running through the sequence.
+   Scroll-driven, so it follows the reader's pace and reverses on the way
+   back up. Keyframes hold only the "off" state; the "on" state is each
+   element's own style. */
+@supports (animation-timeline: view()) {
+  .fj-how-step-top::after {
+    animation: fj-how-draw linear both;
+  }
+
+  .fj-how-icon {
+    animation: fj-how-chip linear both;
+  }
+
+  .fj-how-num-value {
+    animation: fj-how-num linear both;
+  }
+
+  /* Three across: one timeline for the whole row, staggered ranges */
+  @media (min-width: 900px) {
+    .fj-how {
+      timeline-scope: --fj-how;
+    }
+
+    .fj-how-steps {
+      view-timeline: --fj-how block;
+    }
+
+    .fj-how-step-top::after,
+    .fj-how-icon,
+    .fj-how-num-value {
+      animation-timeline: --fj-how;
+    }
+
+    .fj-how-item:nth-child(1) .fj-how-step-top::after { animation-range: cover 22% cover 34%; }
+    .fj-how-item:nth-child(2) .fj-how-step-top::after { animation-range: cover 34% cover 46%; }
+    .fj-how-item:nth-child(3) .fj-how-step-top::after { animation-range: cover 46% cover 58%; }
+
+    .fj-how-item:nth-child(1) :is(.fj-how-icon, .fj-how-num-value) { animation-range: cover 32% cover 36%; }
+    .fj-how-item:nth-child(2) :is(.fj-how-icon, .fj-how-num-value) { animation-range: cover 44% cover 48%; }
+    .fj-how-item:nth-child(3) :is(.fj-how-icon, .fj-how-num-value) { animation-range: cover 56% cover 60%; }
+  }
+
+  /* Stacked: each card plays as it passes through the viewport */
+  @media (max-width: 899px) {
+    .fj-how-step {
+      view-timeline: --fj-how-step block;
+    }
+
+    .fj-how-step-top::after,
+    .fj-how-icon,
+    .fj-how-num-value {
+      animation-timeline: --fj-how-step;
+    }
+
+    .fj-how-step-top::after {
+      animation-range: entry 80% cover 45%;
+    }
+
+    .fj-how-icon,
+    .fj-how-num-value {
+      animation-range: cover 42% cover 47%;
+    }
+  }
+}
+
+@keyframes fj-how-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fj-how-chip {
+  from {
+    background-color: #edece9;
+    color: #80858d;
+  }
+}
+
+@keyframes fj-how-num {
+  from {
+    color: #80858d;
+  }
+}
+
+/* Reduced motion: no drawing line; the steps still switch on in order,
+   by colour alone */
+@media (prefers-reduced-motion: reduce) {
+  .fj-how-step-top::after {
+    animation: none;
+  }
+}
+
+.fj-how-step-title {
+  margin-top: 1.5rem;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: #0d0d0d;
+}
+
+.fj-how-step-text {
+  margin-top: 0.625rem;
+  max-width: 34ch;
   font-size: 0.9375rem;
   line-height: 1.55;
   text-wrap: pretty;
@@ -3220,11 +3395,11 @@ h6 {
   aspect-ratio: 16 / 10;
 }
 
-/* The product shots are square with wide white margins: cover trims the
-   empty top and bottom, multiply melts the white into the card colour. */
+/* Product shots are prepared at the card's 16:10 with the box centred at
+   the same size on white; multiply melts the white into the card colour. */
 .fj-model-img {
-  object-fit: cover;
-  padding-inline: 1.5rem;
+  object-fit: contain;
+  padding: 0.5rem 1rem 0;
   mix-blend-mode: multiply;
 }
 
@@ -4190,9 +4365,9 @@ html.lenis body {
   position: absolute;
   inset: -50%;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.42;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: 220px 220px;
   animation: fj-grain 0.9s steps(1) infinite;
   will-change: transform;
@@ -4224,71 +4399,49 @@ html.lenis body {
     radial-gradient(ellipse at center, transparent 60%, rgba(10, 11, 9, 0.25));
 }
 
-.fj-film-controls {
-  position: absolute;
-  left: clamp(1rem, 2.5vw, 2rem);
-  right: clamp(1rem, 2.5vw, 2rem);
-  bottom: clamp(1rem, 2.5vw, 1.75rem);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  z-index: 2;
-}
-
-.fj-film-progress {
-  flex: 1;
-  display: flex;
-  gap: 0.375rem;
-  max-width: 14rem;
-}
-
-.fj-film-seg {
-  flex: 1;
-  height: 2px;
-  border-radius: 1px;
-  background: rgba(255, 255, 255, 0.28);
-  overflow: hidden;
-}
-
-.fj-film-seg-fill {
-  display: block;
-  height: 100%;
-  background: #fff;
-  transform-origin: left;
-  transition: transform 250ms linear;
-}
-
-.fj-film-toggle {
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  cursor: pointer;
-  transition: background-color 200ms ease, transform 150ms ease;
-}
-
-.fj-film-toggle:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.fj-film-toggle:active {
-  transform: scale(0.94);
-}
-
-.fj-film-toggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fj-hero-video {
     transition: none;
+  }
+}
+
+/* ---- Hero → models: scroll-linked depth --------------------------------
+   As the page scrolls, the headline drifts up and fades. The models
+   section is a white sheet with rounded top corners that slides over the
+   hero, so the move reads as one layer passing over another.
+   Scroll-driven CSS animation: tied to the real scroll position, runs on
+   the compositor, no JS. Browsers without support keep the static hero. */
+.fj-models {
+  position: relative;
+  z-index: 1;
+  margin-top: -1.5rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .fj-hero-content {
+    animation: fj-hero-lift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 55svh;
+  }
+}
+
+@keyframes fj-hero-lift {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-2.5rem);
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: no drift */
+@media (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: scroll()) {
+    .fj-hero-content {
+      animation: none;
+    }
   }
 }

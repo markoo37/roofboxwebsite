@@ -1,272 +1,84 @@
-"use client";
-
-import { CalendarCheck, Car, RotateCcw, type LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CalendarCheck, Car, Phone, RotateCcw, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { SectionHeading } from "@/components/SectionHeading";
+import { contact } from "@/data/products";
 
 type Step = {
   icon: LucideIcon;
-  step: string;
   title: string;
   description: string;
-  /** Extra top margin on md+ for the high–low–high stagger */
-  offsetClass: string;
 };
 
 const steps: Step[] = [
   {
     icon: CalendarCheck,
-    step: "01",
     title: "Egyeztetünk telefonon",
     description:
       "Melyik modell kell, milyen autóra, mikor veszed át. Ha nem vagy biztos a kompatibilitásban, azt is megnézzük.",
-    offsetClass: "",
   },
   {
     icon: Car,
-    step: "02",
     title: "Átvétel és felszerelés",
     description:
       "Szegeden, előre egyeztetett időpontban. Megmutatjuk a rögzítést, vagy együtt szereljük fel.",
-    offsetClass: "md:pt-16 lg:pt-20",
   },
   {
     icon: RotateCcw,
-    step: "03",
     title: "Visszaadás, kész",
     description:
       "Ugyanott adod vissza. Ellenőrizzük a boxot, a kauciót pedig azonnal rendezzük.",
-    offsetClass: "",
   },
 ];
 
-type Point = { x: number; y: number };
-
-type Connector = {
-  start: Point;
-  end: Point;
-};
-
-function StepCard({
-  icon: Icon,
-  step,
-  title,
-  description,
-  cardRef,
-}: Omit<Step, "offsetClass"> & { cardRef: (el: HTMLElement | null) => void }) {
-  return (
-    <article ref={cardRef} className="how-card">
-      <div className="flex items-start justify-between gap-4">
-        <div className="how-icon">
-          <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-        </div>
-        <span
-          className="how-step-number font-display select-none text-4xl font-bold leading-none sm:text-[2.75rem]"
-          aria-hidden
-        >
-          {step}
-        </span>
-      </div>
-      <h3 className="font-display mt-6 text-xl font-semibold tracking-tight text-brand-dark">
-        {title}
-      </h3>
-      <p className="font-subtext mt-3 text-base leading-relaxed text-brand-muted">{description}</p>
-    </article>
-  );
-}
-
-function curvePath(start: Point, end: Point) {
-  const dx = Math.max(end.x - start.x, 1);
-  const dy = end.y - start.y;
-  const c1 = { x: start.x + dx * 0.45, y: start.y + dy * 0.12 };
-  const c2 = { x: end.x - dx * 0.2, y: end.y - dy * 0.12 };
-  return `M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`;
-}
-
-function FlowConnectors({ connectors }: { connectors: Connector[] }) {
-  const stroke = "var(--color-brand-connector)";
-  if (connectors.length === 0) return null;
-
-  return (
-    <svg
-      className="pointer-events-none absolute inset-0 z-[15] hidden h-full w-full overflow-visible md:block"
-      aria-hidden
-    >
-      <defs>
-        <marker
-          id="how-flow-arrow"
-          markerWidth="9"
-          markerHeight="9"
-          refX="7"
-          refY="4.5"
-          orient="auto"
-          markerUnits="userSpaceOnUse"
-        >
-          <path
-            d="M1 1 L7.5 4.5 L1 8"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </marker>
-      </defs>
-
-      {connectors.map((c, i) => (
-        <g key={i} opacity={0.9}>
-          <circle cx={c.start.x} cy={c.start.y} r="2.5" fill={stroke} />
-          <path
-            d={curvePath(c.start, c.end)}
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.6"
-            strokeDasharray="6 7"
-            strokeLinecap="round"
-            markerEnd="url(#how-flow-arrow)"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function MobileRail() {
-  return (
-    <div className="how-mobile-rail" aria-hidden>
-      <span className="how-mobile-rail-line" />
-      <span className="how-mobile-rail-dot" />
-      <span className="how-mobile-rail-line" />
-    </div>
-  );
-}
-
+/**
+ * How renting works: the shared section head, then three numbered steps
+ * as concrete cards. Styles: `.fj-how*`.
+ */
 export function HowItWorks() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLElement | null)[]>([null, null, null]);
-  const [connectors, setConnectors] = useState<Connector[]>([]);
-
-  const updateConnectors = useCallback(() => {
-    const container = containerRef.current;
-    const [cardA, cardB, cardC] = cardRefs.current;
-    if (!container || !cardA || !cardB || !cardC) return;
-
-    if (!window.matchMedia("(min-width: 768px)").matches) {
-      setConnectors((prev) => (prev.length === 0 ? prev : []));
-      return;
-    }
-
-    const origin = container.getBoundingClientRect();
-    const ra = cardA.getBoundingClientRect();
-    const rb = cardB.getBoundingClientRect();
-    const rc = cardC.getBoundingClientRect();
-
-    const gap = 8;
-    const tip = 8;
-
-    setConnectors([
-      {
-        start: {
-          x: ra.right - origin.left + gap,
-          y: ra.top - origin.top + ra.height * 0.28,
-        },
-        end: {
-          x: rb.left - origin.left - tip,
-          y: rb.top - origin.top + rb.height * 0.18,
-        },
-      },
-      {
-        start: {
-          x: rb.right - origin.left + gap,
-          y: rb.top - origin.top + rb.height * 0.45,
-        },
-        end: {
-          x: rc.left - origin.left - tip,
-          y: rc.top - origin.top + rc.height * 0.45,
-        },
-      },
-    ]);
-  }, []);
-
-  useLayoutEffect(() => {
-    updateConnectors();
-  }, [updateConnectors]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const ro = new ResizeObserver(() => updateConnectors());
-    ro.observe(container);
-    cardRefs.current.forEach((el) => {
-      if (el) ro.observe(el);
-    });
-
-    window.addEventListener("resize", updateConnectors);
-
-    const onTransitionEnd = (e: TransitionEvent) => {
-      // Only reflow connectors after reveal enters - never on card hover chrome
-      if (e.propertyName === "opacity") {
-        updateConnectors();
-      }
-    };
-    container.addEventListener("transitionend", onTransitionEnd);
-
-    const timers = [80, 200, 400, 700].map((ms) =>
-      window.setTimeout(updateConnectors, ms),
-    );
-
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", updateConnectors);
-      container.removeEventListener("transitionend", onTransitionEnd);
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [updateConnectors]);
-
   return (
-    <section
-      id="hogyan"
-      className="how-section scroll-mt-[5.5rem] px-4 pb-24 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pb-28 lg:pt-28"
-    >
-      <div className="mx-auto max-w-6xl">
+    <section id="hogyan" className="fj-how scroll-mt-[4.75rem]">
+      <div className="page-container">
         <Reveal>
-          <SectionHeading
-            eyebrow="Hogyan működik"
-            title="Három lépés, aztán már úton is lehetsz"
-            description={
-              <>
-                Nincs bonyolult online rendszer: beszélünk, egyeztetünk, és kész.
-                <br className="hidden sm:block" /> Pont, ahogy egy helyi bérlőnél
-                elvárható.
-              </>
-            }
-          />
+          <div className="fj-head">
+            <div>
+              <p className="fj-kicker">Hogyan működik · {steps.length} lépés</p>
+              <h2 className="fj-title fj-how-title">Három lépés, aztán már úton is lehetsz</h2>
+            </div>
+            <div className="fj-head-aside">
+              <p className="fj-desc">
+                Nincs bonyolult online rendszer: beszélünk, egyeztetünk, és kész. Pont, ahogy egy
+                helyi bérlőnél elvárható.
+              </p>
+              <a href={contact.phoneHref} className="fj-model-btn fj-model-btn-solid fj-how-call">
+                <Phone className="h-4 w-4" aria-hidden />
+                {contact.phone}
+              </a>
+            </div>
+          </div>
         </Reveal>
 
-        <div ref={containerRef} className="relative mt-14 md:mt-16 md:pb-6 lg:pb-10">
-          <FlowConnectors connectors={connectors} />
-
-          <ol className="relative z-10 grid items-start gap-0 overflow-visible md:grid-cols-3 md:gap-x-14 md:gap-y-6 lg:gap-x-20 xl:gap-x-24">
-            {steps.map((item, index) => (
-              <li key={item.step} className={`h-full overflow-visible ${item.offsetClass}`}>
-                {index > 0 ? <MobileRail /> : null}
-                <Reveal delay={index * 100} className="h-full overflow-visible">
-                  <StepCard
-                    icon={item.icon}
-                    step={item.step}
-                    title={item.title}
-                    description={item.description}
-                    cardRef={(el) => {
-                      cardRefs.current[index] = el;
-                    }}
-                  />
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="fj-how-steps">
+          {steps.map(({ icon: Icon, title, description }, index) => (
+            <li key={title} className="fj-how-item">
+              <Reveal delay={index * 90} className="h-full">
+                <article className="fj-how-step">
+                  <div className="fj-how-step-top">
+                    <p className="fj-how-num">
+                      <span className="fj-how-num-label">Lépés</span>
+                      <span className="fj-how-num-value">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </p>
+                    <span className="fj-how-icon" aria-hidden>
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                  <h3 className="fj-how-step-title">{title}</h3>
+                  <p className="fj-how-step-text">{description}</p>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

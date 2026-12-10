@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { FloatingNav } from "@/components/FloatingNav";
 import { Story } from "@/components/Story";
-import { FjordHero, FjordIntro } from "./FjordHero";
+import { FjordHero } from "./FjordHero";
 import { FjordNav } from "./FjordNav";
 import { SunsetHero } from "./SunsetHero";
 
@@ -23,7 +23,7 @@ export type HeroVariant = {
 
 export const heroes = {
   sunset: { Nav: FloatingNav, Hero: SunsetHero, Intro: Story },
-  fjord: { Nav: FjordNav, Hero: FjordHero, Intro: FjordIntro },
+  fjord: { Nav: FjordNav, Hero: FjordHero, Intro: null },
 } satisfies Record<string, HeroVariant>;
 
 export type HeroKey = keyof typeof heroes;

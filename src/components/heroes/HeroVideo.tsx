@@ -1,6 +1,5 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const clips: { id: string; mp4: string; webm?: string; poster: string }[] = [
@@ -12,17 +11,14 @@ const clips: { id: string; mp4: string; webm?: string; poster: string }[] = [
 /**
  * Hero clips playing in turn, forever. All are stacked; when one ends the
  * next starts from 0 and cross-fades in. Only the following clip is
- * preloaded. Playback pauses off-screen and on request (pause button), and
- * a segmented progress bar shows which clip is on. Reduced motion keeps the
- * first still.
+ * preloaded. Playback pauses off-screen. Reduced motion keeps the first
+ * still.
  */
 export function HeroVideo({ className }: { className?: string }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -38,7 +34,7 @@ export function HeroVideo({ className }: { className?: string }) {
     return () => io.disconnect();
   }, []);
 
-  const shouldPlay = !reduced && !paused && visible;
+  const shouldPlay = !reduced && visible;
 
   useEffect(() => {
     const video = refs.current[active];
@@ -58,15 +54,8 @@ export function HeroVideo({ className }: { className?: string }) {
     const video = refs.current[next];
     if (!video) return;
     video.currentTime = 0;
-    setProgress(0);
     setActive(next);
   }, []);
-
-  const handleTime = (index: number) => {
-    const v = refs.current[index];
-    if (index !== active || !v || !v.duration) return;
-    setProgress(v.currentTime / v.duration);
-  };
 
   return (
     <div ref={rootRef} className="fj-film">
@@ -84,7 +73,6 @@ export function HeroVideo({ className }: { className?: string }) {
           playsInline
           preload={i === 0 ? "auto" : "none"}
           onEnded={() => handleEnded(i)}
-          onTimeUpdate={() => handleTime(i)}
           aria-hidden
           tabIndex={-1}
         >
@@ -95,30 +83,6 @@ export function HeroVideo({ className }: { className?: string }) {
 
       <div className="fj-film-grain" aria-hidden />
       <div className="fj-film-vignette" aria-hidden />
-
-      {!reduced && (
-        <div className="fj-film-controls">
-          <div className="fj-film-progress" aria-hidden>
-            {clips.map((clip, i) => (
-              <span key={clip.id} className="fj-film-seg">
-                <span
-                  className="fj-film-seg-fill"
-                  style={{ transform: `scaleX(${i < active ? 1 : i === active ? progress : 0})` }}
-                />
-              </span>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="fj-film-toggle"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Videó lejátszása" : "Videó szüneteltetése"}
-            aria-pressed={paused}
-          >
-            {paused ? <Play className="h-4 w-4" strokeWidth={2.25} /> : <Pause className="h-4 w-4" strokeWidth={2.25} />}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

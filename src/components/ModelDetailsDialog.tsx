@@ -8,12 +8,15 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
+  type TransitionEvent as ReactTransitionEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import type { Product } from "@/data/products";
 import { contact, exampleTripPrice, formatPrice } from "@/data/products";
+import { priceSaving, rentalPeriods } from "@/data/pricing";
 
 type ModelDetailsDialogProps = {
   product: Product | null;
@@ -31,7 +34,7 @@ function getFocusable(container: HTMLElement): HTMLElement[] {
 }
 
 export function ModelDetailsDialog({
-  product,
+  product: productProp,
   open,
   onOpenChange,
 }: ModelDetailsDialogProps) {
@@ -41,6 +44,40 @@ export function ModelDetailsDialog({
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
   const close = useCallback(() => onOpenChange(false), [onOpenChange]);
+
+  // Stay mounted after `open` turns false, so the exit can play. `shown`
+  // drives the transition; the last product is kept so the content doesn't
+  // vanish while the panel fades out.
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(false);
+  const [shownProduct, setShownProduct] = useState(productProp);
+
+  if (productProp && productProp !== shownProduct) setShownProduct(productProp);
+  if (open && !mounted) setMounted(true);
+
+  useEffect(() => {
+    if (!mounted) return;
+    if (!open) {
+      setShown(false);
+      return;
+    }
+    // Two frames: the closed state is painted first, so the enter transitions
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
+    return () => cancelAnimationFrame(frame);
+  }, [open, mounted]);
+
+  // Unmount once the exit has finished (a timer backs up transitionend)
+  useEffect(() => {
+    if (open || !mounted) return;
+    const timer = window.setTimeout(() => setMounted(false), 320);
+    return () => window.clearTimeout(timer);
+  }, [open, mounted]);
+
+  const onPanelTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget && event.propertyName === "opacity" && !open) {
+      setMounted(false);
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -53,8 +90,7 @@ export function ModelDetailsDialog({
     const frame = window.requestAnimationFrame(() => {
       const dialog = dialogRef.current;
       if (!dialog) return;
-      const focusable = getFocusable(dialog);
-      (focusable[0] ?? dialog).focus();
+      dialog.focus();
     });
 
     return () => {
@@ -88,7 +124,7 @@ export function ModelDetailsDialog({
       const last = focusable[focusable.length - 1];
       const active = document.activeElement;
 
-      if (event.shiftKey && active === first) {
+      if (event.shiftKey && (active === first || active === dialogRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && active === last) {
@@ -101,11 +137,25 @@ export function ModelDetailsDialog({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, close]);
 
-  if (!open || !product || typeof document === "undefined") return null;
+  if (!mounted || !shownProduct || typeof document === "undefined") return null;
+  const product = shownProduct;
 
   const includedItems = product.specs?.includes
-    ? product.specs.includes.split(",").map((item) => item.trim()).filter(Boolean)
+    ? product.specs.includes
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .map((item) => item.charAt(0).toUpperCase() + item.slice(1))
     : [];
+
+  const specs: [string, string][] = [
+    ["Űrtartalom", `${product.capacity} L`],
+    ["Külső méret", product.dimensions],
+    ["Max. terhelés", `${product.maxLoad} kg`],
+    ["Nyitás", product.opening],
+    ...(product.specs?.weight ? ([["Saját súly", product.specs.weight]] as [string, string][]) : []),
+    ...(product.specs?.mounting ? ([["Rögzítés", product.specs.mounting]] as [string, string][]) : []),
+  ];
 
   const onBackdropClick = (event: ReactMouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) close();
@@ -121,6 +171,7 @@ export function ModelDetailsDialog({
   return createPortal(
     <div
       className="model-dialog-root"
+      data-state={shown ? "open" : "closed"}
       onClick={onBackdropClick}
       role="presentation"
     >
@@ -135,6 +186,7 @@ export function ModelDetailsDialog({
         aria-describedby={descriptionId}
         tabIndex={-1}
         className="model-dialog-panel"
+        onTransitionEnd={onPanelTransitionEnd}
         onClick={(event) => event.stopPropagation()}
         onKeyDown={onDialogKeyDown}
       >
@@ -149,131 +201,83 @@ export function ModelDetailsDialog({
 
         <div className="model-dialog-grid">
           <div className="model-dialog-media">
+            {product.popular ? <span className="fj-model-badge">Legnépszerűbb</span> : null}
             <Image
               src={product.image}
               alt={product.name}
               fill
-              className="object-contain p-6 sm:p-8"
-              sizes="(max-width: 768px) 90vw, 400px"
+              className="model-dialog-img"
+              sizes="(min-width: 900px) 380px, 90vw"
             />
           </div>
 
           <div className="model-dialog-content">
-            <p className="font-subtext text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent">
+            <p className="model-dialog-kicker">
               {product.brand}
+              {product.specs?.recommended ? ` · ${product.specs.recommended}` : null}
             </p>
-            <h2
-              id={titleId}
-              className="font-display mt-2 text-2xl font-semibold tracking-[-0.03em] text-brand-dark sm:text-3xl"
-            >
+            <h2 id={titleId} className="model-dialog-title">
               {product.name}
             </h2>
-            <p
-              id={descriptionId}
-              className="font-subtext mt-3 text-base leading-relaxed text-brand-muted"
-            >
+            <p id={descriptionId} className="model-dialog-tagline">
               {product.tagline}
             </p>
 
-            <div className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-3xl font-semibold tracking-[-0.03em] text-brand-dark">
-                {formatPrice(product.pricing.daily)}
-              </span>
-              <span className="text-sm text-brand-muted">/ nap</span>
-            </div>
-
-            <div className="model-dialog-rates mt-4">
-              <div>
-                <p className="text-[11px] text-brand-muted">Napi</p>
-                <p className="mt-0.5 text-sm font-semibold text-brand-dark">
-                  {formatPrice(product.pricing.daily)}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] text-brand-muted">Heti</p>
-                <p className="mt-0.5 text-sm font-semibold text-brand-dark">
-                  {formatPrice(product.pricing.weekly)}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] text-brand-muted">Havi</p>
-                <p className="mt-0.5 text-sm font-semibold text-brand-dark">
-                  {formatPrice(product.pricing.monthly)}
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-3 text-xs text-brand-muted">
-              Példa: 5 nap ={" "}
-              <span className="font-semibold text-brand-dark">
-                {exampleTripPrice(product.pricing.daily, 5)}
-              </span>
+            <dl className="model-dialog-rates">
+              {rentalPeriods.map((period) => {
+                const saving = priceSaving(product, period.key);
+                return (
+                  <div key={period.key} className="model-dialog-rate">
+                    <dt>{period.label} díj</dt>
+                    <dd>
+                      <span className="model-dialog-rate-amount">
+                        {formatPrice(product.pricing[period.key])}
+                      </span>
+                      {saving ? (
+                        <span className="model-dialog-rate-sale">
+                          <span className="sr-only">, a napi díjhoz képest </span>−{saving.percent}%
+                        </span>
+                      ) : null}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <p className="model-dialog-note">
+              Például 5 nap: <strong>{exampleTripPrice(product.pricing.daily, 5)}</strong> ·
+              rögzítőkészlettel együtt
             </p>
 
+            <h3 className="model-dialog-label">Műszaki adatok</h3>
             <dl className="model-dialog-specs">
-              <div>
-                <dt>Kapacitás</dt>
-                <dd>{product.capacity} liter</dd>
-              </div>
-              <div>
-                <dt>Külső méret</dt>
-                <dd>{product.dimensions}</dd>
-              </div>
-              <div>
-                <dt>Max. terhelés</dt>
-                <dd>{product.maxLoad} kg</dd>
-              </div>
-              <div>
-                <dt>Nyitás</dt>
-                <dd>{product.opening}</dd>
-              </div>
-              {product.specs?.weight ? (
-                <div>
-                  <dt>Súly</dt>
-                  <dd>{product.specs.weight}</dd>
+              {specs.map(([label, value]) => (
+                <div key={label} className="model-dialog-spec">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
-              ) : null}
-              {product.specs?.mounting ? (
-                <div>
-                  <dt>Rögzítés</dt>
-                  <dd>{product.specs.mounting}</dd>
-                </div>
-              ) : null}
-              {product.specs?.recommended ? (
-                <div>
-                  <dt>Ajánlott</dt>
-                  <dd>{product.specs.recommended}</dd>
-                </div>
-              ) : null}
+              ))}
             </dl>
 
             {includedItems.length > 0 ? (
-              <div className="mt-6">
-                <p className="text-sm font-semibold text-brand-dark">Tartozékok</p>
-                <ul className="mt-3 space-y-2">
+              <>
+                <h3 className="model-dialog-label">A csomag tartalma</h3>
+                <ul className="model-dialog-includes">
                   {includedItems.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-brand-dark"
-                    >
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent"
-                        aria-hidden
-                      />
-                      <span>{item}</span>
+                    <li key={item}>
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
+                      {item}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </>
             ) : null}
 
-            <a
-              href={contact.phoneHref}
-              className="model-dialog-cta"
-            >
-              <Phone className="h-4 w-4" aria-hidden />
-              {product.name} foglalása
-            </a>
+            <div className="model-dialog-actions">
+              <a href={contact.phoneHref} className="fj-model-btn fj-model-btn-solid">
+                <Phone className="h-4 w-4" aria-hidden />
+                Foglalás: {contact.phone}
+              </a>
+            </div>
           </div>
         </div>
       </div>

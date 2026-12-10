@@ -2,7 +2,8 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ModelDetailsDialog } from "@/components/ModelDetailsDialog";
-import { ProductCard, priceSaving, rentalPeriods, type RentalPeriod } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
+import { priceSaving, rentalPeriods, type RentalPeriod } from "@/data/pricing";
 import { Reveal } from "@/components/Reveal";
 import { products, type Product } from "@/data/products";
 

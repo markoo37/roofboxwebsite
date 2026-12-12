@@ -14,6 +14,8 @@
 
 ## Színpaletta (javaslat – finomítható design fázisban)
 
+> Elavult javaslat. Az élő színrendszer: [12-color-themes.md](12-color-themes.md) (szemantikus tokenek, palettaregiszter).
+
 | Token | Hex | Használat |
 | ----- | --- | --------- |
 | `--color-primary` | `#1B3A4B` | Fő márkaszín, fejléc, kiemelések |

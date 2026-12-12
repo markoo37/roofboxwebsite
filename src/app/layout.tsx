@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionProvider";
+import { PaletteSelectorMount } from "@/components/palette/PaletteSelectorMount";
+import { paletteSelectorEnabled } from "@/theme/config";
+import { defaultPalette } from "@/theme/palettes";
+import { defaultPaletteCss, paletteRestoreScript } from "@/theme/server";
+import { ThemeProvider } from "@/theme/ThemeProvider";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -29,9 +34,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="hu">
+    // The restore script may set the palette on <html> before React hydrates
+    <html lang="hu" data-palette={defaultPalette.id} suppressHydrationWarning>
+      <head>
+        <style id="palette-default" dangerouslySetInnerHTML={{ __html: defaultPaletteCss() }} />
+        {paletteSelectorEnabled ? (
+          <script id="palette-restore" dangerouslySetInnerHTML={{ __html: paletteRestoreScript() }} />
+        ) : null}
+      </head>
       <body className={`${satoshi.variable} ${spaceGrotesk.variable} antialiased`}>
-        <MotionProvider>{children}</MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>{children}</MotionProvider>
+          {paletteSelectorEnabled ? <PaletteSelectorMount /> : null}
+        </ThemeProvider>
       </body>
     </html>
   );

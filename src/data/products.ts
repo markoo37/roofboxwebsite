@@ -35,9 +35,9 @@ export const products: Product[] = [
     opening: "Kétoldali",
     maxLoad: 75,
     pricing: {
-      daily: 4500,
-      weekly: 25000,
-      monthly: 85000,
+      daily: 2500,
+      weekly: 14000,
+      monthly: 45000,
     },
     featured: true,
     popular: true,
@@ -59,9 +59,9 @@ export const products: Product[] = [
     opening: "Kétoldali",
     maxLoad: 75,
     pricing: {
-      daily: 4200,
-      weekly: 23000,
-      monthly: 78000,
+      daily: 2200,
+      weekly: 12500,
+      monthly: 40000,
     },
     specs: {
       weight: "19 kg",
@@ -81,9 +81,9 @@ export const products: Product[] = [
     opening: "Egyoldali",
     maxLoad: 68,
     pricing: {
-      daily: 3800,
-      weekly: 20000,
-      monthly: 68000,
+      daily: 1800,
+      weekly: 10000,
+      monthly: 32000,
     },
     specs: {
       weight: "16 kg",

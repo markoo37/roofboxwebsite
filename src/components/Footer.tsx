@@ -1,29 +1,17 @@
 import { Facebook, Instagram } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { navItems } from "@/data/navigation";
 import { contact } from "@/data/products";
 
 export function Footer() {
   return (
-    <footer className="bg-brand-darker text-text-light">
+    <footer className="bg-inverse text-inverse-foreground">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5">
-              <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white">
-                <Image
-                  src="/images/tetobox-logo.png"
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="h-full w-full object-contain"
-                  aria-hidden
-                />
-              </span>
-              <span className="font-display text-lg font-bold">Napfény tetőbox</span>
-            </div>
-            <p className="font-subtext mt-4 max-w-sm text-base leading-relaxed text-text-light-muted">
+            <BrandLogo className="h-14" />
+            <p className="font-subtext mt-4 max-w-sm text-base leading-relaxed text-inverse-muted-foreground">
               Tetőbox bérlés Szegeden, a Napfény városában. Thule és Hapro modellek, személyes átvétel, segítség a
               felszereléshez.
             </p>
@@ -33,7 +21,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-sm bg-text-light/10 transition hover:bg-text-light/20"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-inverse-foreground/10 transition hover:bg-inverse-foreground/20"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -42,7 +30,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-sm bg-text-light/10 transition hover:bg-text-light/20"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-inverse-foreground/10 transition hover:bg-inverse-foreground/20"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -56,7 +44,7 @@ export function Footer() {
                 <li key={link.id}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-light-muted transition hover:text-text-light"
+                    className="text-sm text-inverse-muted-foreground transition hover:text-inverse-foreground"
                   >
                     {link.label}
                   </Link>
@@ -67,15 +55,15 @@ export function Footer() {
 
           <div>
             <h3 className="font-display font-semibold">Kapcsolat</h3>
-            <ul className="mt-4 space-y-2 text-sm text-text-light-muted">
+            <ul className="mt-4 space-y-2 text-sm text-inverse-muted-foreground">
               <li>{contact.address}</li>
               <li>
-                <a href={contact.phoneHref} className="transition hover:text-text-light">
+                <a href={contact.phoneHref} className="transition hover:text-inverse-foreground">
                   {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={contact.emailHref} className="transition hover:text-text-light">
+                <a href={contact.emailHref} className="transition hover:text-inverse-foreground">
                   {contact.email}
                 </a>
               </li>
@@ -84,7 +72,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border-dark pt-8 text-center text-sm text-text-light/45">
+        <div className="mt-12 border-t border-inverse-foreground/12 pt-8 text-center text-sm text-inverse-foreground/45">
           © {new Date().getFullYear()} Napfény tetőbox. Minden jog fenntartva.
         </div>
       </div>

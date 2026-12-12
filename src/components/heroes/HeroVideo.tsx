@@ -10,7 +10,7 @@ const clips: { id: string; mp4: string; webm?: string; poster: string }[] = [
 
 /**
  * Hero clips playing in turn, forever. All are stacked; when one ends the
- * next starts from 0 and cross-fades in. Only the following clip is
+ * next starts from 0 and cuts in (no fade). Only the following clip is
  * preloaded. Playback pauses off-screen. Reduced motion keeps the first
  * still.
  */

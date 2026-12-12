@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { navItems } from "@/data/navigation";
 import { contact } from "@/data/products";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -12,14 +13,18 @@ const links = navItems.filter((item) => item.id !== "fooldal");
 /** Bar height, kept in step with `.fj-nav` in globals.css */
 const NAV_HEIGHT = 64;
 
-type Tone = "clear" | "dark" | "light";
+/** The models sheet overlaps the hero by this much (`.fj-models` margin) */
+const SHEET_OVERLAP = 24;
 
 /**
- * Bar colour follows what is underneath it:
- * clear  – resting on top of the hero photo
- * dark   – scrolled, still over the (dark) hero: dark frosted material
- * light  – over the light page sections: light frosted material
+ * Bar material (`data-tone`) follows what is underneath it:
+ * clear  – anywhere over the hero film (its top gradient carries contrast)
+ * dark   – past the hero: dark frosted material over the page sections
+ * light  – set by FjordNav only while the mobile menu is open, to match
+ *          its light panel
  */
+type Tone = "clear" | "dark";
+
 function useNavTone(): Tone {
   const [tone, setTone] = useState<Tone>("clear");
 
@@ -30,8 +35,7 @@ function useNavTone(): Tone {
       frame = 0;
       const hero = document.getElementById("fooldal");
       const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
-      const next: Tone =
-        window.scrollY < 8 ? "clear" : heroBottom > NAV_HEIGHT ? "dark" : "light";
+      const next: Tone = heroBottom - SHEET_OVERLAP > NAV_HEIGHT ? "clear" : "dark";
       setTone((prev) => (prev === next ? prev : next));
     };
 
@@ -83,7 +87,7 @@ export function FjordNav() {
     <header className="fj-nav" data-tone={open ? "light" : tone} data-open={open}>
       <div className="fj-nav-bar">
         <a href="#fooldal" className="fj-nav-brand" onClick={() => go("fooldal")}>
-          Napfény tetőbox<sup>™</sup>
+          <BrandLogo className="fj-nav-logo" />
         </a>
 
         <nav className="fj-nav-links" aria-label="Fő navigáció">
